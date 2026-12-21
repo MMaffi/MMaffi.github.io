@@ -103,6 +103,8 @@
             "Zod Validation",
             "Progressive Web Apps (PWA)",
             "Web Push Notifications",
+            "Electron & Desktop Apps (Windows / Linux)",
+            "CodeMirror 6 & SQLite WASM",
             "APIs RESTful",
             "Segurança Corporativa, RBAC, 2FA & LGPD",
             "Testes Automatizados (Vitest)",
@@ -143,6 +145,19 @@
               "position": 2,
               "item": {
                 "@type": "SoftwareApplication",
+                "name": "Essencial",
+                "url": "https://github.com/MMaffi/Essencial-Releases/releases/latest",
+                "applicationCategory": "ProductivityApplication",
+                "operatingSystem": "Windows, Linux",
+                "softwareVersion": "1.8.0",
+                "description": "Editor de texto e produtividade desktop local-first para Windows e Linux com CodeMirror 6, checkboxes interativos, Pomodoro, alarmes recorrentes, cálculos inline, Wikilinks, Mermaid, terminal integrado e SQLite WASM."
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "SoftwareApplication",
                 "name": "SiteLens",
                 "url": "https://site-lens-pro.vercel.app/",
                 "applicationCategory": "DeveloperApplication",
@@ -152,7 +167,7 @@
             },
             {
               "@type": "ListItem",
-              "position": 3,
+              "position": 4,
               "item": {
                 "@type": "SoftwareApplication",
                 "name": "CNPJ Finder",
@@ -164,7 +179,7 @@
             },
             {
               "@type": "ListItem",
-              "position": 4,
+              "position": 5,
               "item": {
                 "@type": "SoftwareApplication",
                 "name": "Gerenciador Firebird",
@@ -1039,13 +1054,13 @@
                 <div class="projects-controls reveal">
                     <div class="filter-tabs" role="tablist" aria-label="Filtrar projetos por categoria">
                         <button type="button" class="tab-btn active" data-filter="all" role="tab" aria-selected="true">
-                            <i class="fas fa-layer-group" aria-hidden="true"></i> <span data-i18n="proj.tabAll">Todos</span> <span class="tab-count">12</span>
+                            <i class="fas fa-layer-group" aria-hidden="true"></i> <span data-i18n="proj.tabAll">Todos</span> <span class="tab-count">13</span>
                         </button>
                         <button type="button" class="tab-btn" data-filter="web" role="tab" aria-selected="false">
                             <i class="fas fa-globe" aria-hidden="true"></i> <span data-i18n="proj.tabWeb">Web &amp; SaaS</span> <span class="tab-count">9</span>
                         </button>
                         <button type="button" class="tab-btn" data-filter="desktop" role="tab" aria-selected="false">
-                            <i class="fas fa-desktop" aria-hidden="true"></i> <span data-i18n="proj.tabDesktop">Desktop</span> <span class="tab-count">2</span>
+                            <i class="fas fa-desktop" aria-hidden="true"></i> <span data-i18n="proj.tabDesktop">Desktop</span> <span class="tab-count">3</span>
                         </button>
                         <button type="button" class="tab-btn" data-filter="scripts" role="tab" aria-selected="false">
                             <i class="fas fa-terminal" aria-hidden="true"></i> <span data-i18n="proj.tabScripts">Scripts</span> <span class="tab-count">1</span>
@@ -1066,7 +1081,7 @@
                 </div>
 
                 <div class="projects-status-bar reveal">
-                    <span id="projects-count-label">Exibindo 12 de 12 projetos</span>
+                    <span id="projects-count-label">Exibindo 13 de 13 projetos</span>
                     <span data-i18n="proj.statusHint">Projetos com demo online listados primeiro • Cases offline ao final</span>
                 </div>
 
@@ -1119,7 +1134,52 @@
                         </div>
                     </article>
 
-                    <!-- 2. SITELENS (Web — ONLINE) -->
+                    <!-- 2. ESSENCIAL (Desktop Multiplataforma — Windows & Linux Releases) -->
+                    <article class="project-card reveal" data-category="desktop">
+                        <div class="project-media">
+                            <div class="project-badges">
+                                <span class="badge-pill badge-category">
+                                    <i class="fas fa-desktop" aria-hidden="true"></i> <span data-i18n="proj.badgeMultiOs">Desktop • Win &amp; Linux</span>
+                                </span>
+                                <span class="badge-pill badge-flagship">
+                                    <i class="fas fa-download" aria-hidden="true"></i> <span data-i18n="proj.badgeRelease">v1.8.0 • 26 Releases</span>
+                                </span>
+                            </div>
+                            <img src="./images/projeto_essencial.svg"
+                                alt="Essencial — Editor de Texto &amp; Produtividade Desktop para Windows e Linux"
+                                width="800" height="500" loading="lazy" decoding="async">
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Essencial</h3>
+                            <p class="project-desc" data-i18n-html="proj.essencialDesc">
+                                Editor de texto e produtividade desktop <strong>100% local-first</strong> para
+                                <strong>Windows e Linux</strong> em Electron + CodeMirror 6 + SQLite WASM — com
+                                checkboxes interativos, Pomodoro/cronômetro, alarmes recorrentes, cálculos inline,
+                                Wikilinks, Mermaid, terminal integrado e auto-updater.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Electron</span>
+                                <span class="tech-tag">React 19</span>
+                                <span class="tech-tag">TypeScript</span>
+                                <span class="tech-tag">CodeMirror 6</span>
+                                <span class="tech-tag">SQLite WASM</span>
+                                <span class="tech-tag">Xterm.js</span>
+                                <span class="tech-tag">Win &amp; Linux</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/MMaffi/Essencial-Releases/releases/latest" target="_blank"
+                                    rel="noopener noreferrer" class="project-btn project-btn-primary">
+                                    <i class="fas fa-download" aria-hidden="true"></i> <span data-i18n="proj.btnDownloadOs">Baixar (Win &amp; Linux)</span>
+                                </a>
+                                <button type="button" class="project-btn project-btn-secondary"
+                                    data-project-modal="essencial">
+                                    <i class="fas fa-sitemap" aria-hidden="true"></i> <span data-i18n="proj.btnDetails">Detalhes Técnicos</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 3. SITELENS (Web — ONLINE) -->
                     <article class="project-card reveal" data-category="web">
                         <div class="project-media">
                             <div class="project-badges">

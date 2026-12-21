@@ -4,7 +4,7 @@
      appear immediately; falls back to cache seamlessly when offline.
    ========================================================================== */
 
-const CACHE_NAME = 'mmaffi-portfolio-v2';
+const CACHE_NAME = 'mmaffi-portfolio-v3';
 const CORE_ASSETS = [
     './',
     './index.html',
@@ -17,6 +17,7 @@ const CORE_ASSETS = [
     './js/projects-data.js',
     './js/app.js',
     './images/icon-192.png',
+    './images/projeto_essencial.svg',
     './images/projeto_fx_compras.svg',
     './images/projeto_fx_imoveis.svg',
     './images/projeto_fx_ouvidoria.svg'

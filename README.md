@@ -23,6 +23,7 @@ Sistemas corporativos de propriedade intelectual da **FX Sistemas**, desenvolvid
 ## Projetos Autorais & Open Source
 
 - **[Kyunfi](https://kyunfi.com.br)** — Plataforma SaaS completa de Gestão Financeira Pessoal de alta precisão (*Next.js 16, React 19, TypeScript, MySQL, Sequelize, Decimal.js, Zod, 2FA TOTP*).
+- **[Essencial](https://github.com/MMaffi/Essencial-Releases/releases/latest)** — Editor de texto e produtividade desktop multiplataforma (Windows `.exe` e Linux `.deb` / `.AppImage`) 100% local-first com CodeMirror 6, SQLite WASM, checkboxes interativos, Pomodoro/alarmes, cálculos inline, Wikilinks, Mermaid e terminal Xterm.js (*Electron, React 19, TypeScript, CodeMirror 6, sql.js, Vitest*).
 - **[SiteLens Pro](https://site-lens-pro.vercel.app/)** — Auditoria inteligente de sites em tempo real (Segurança HTTP, Core Web Vitals, SEO Técnico e Acessibilidade WCAG).
 - **[CNPJ Finder](https://mmaffi.github.io/CNPJFinder/)** — Consulta instantânea de dados empresariais e situação cadastral via API REST.
 - **[Gerenciador Firebird](https://github.com/MMaffi/gerenciador_firebird)** — Aplicação desktop em Python (Tkinter GUI) para administração, backup e manutenção de bancos Firebird SQL.

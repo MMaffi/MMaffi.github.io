@@ -773,7 +773,18 @@
                 actionsHtml = `<div class="modal-footer-actions">${shareBtnHtml}</div>`;
             } else {
                 let btns = '';
-                if (data.demoUrl) {
+                if (Array.isArray(data.downloads) && data.downloads.length > 0) {
+                    btns += data.downloads
+                        .map(
+                            (dl) => `
+                        <a href="${dl.url}" target="_blank" rel="noopener noreferrer"
+                           class="project-btn ${dl.primary ? 'project-btn-primary' : 'project-btn-secondary'}">
+                            <i class="${dl.icon || 'fas fa-download'}" aria-hidden="true"></i> ${dl.label}
+                        </a>
+                    `
+                        )
+                        .join('');
+                } else if (data.demoUrl) {
                     btns += `
                         <a href="${data.demoUrl}" target="_blank" rel="noopener noreferrer"
                            class="project-btn project-btn-primary">
@@ -782,7 +793,7 @@
                     `;
                 }
                 if (data.repoUrl) {
-                    const repoLabel = t('modal.repoLabel') || 'Repositório GitHub';
+                    const repoLabel = data.repoLabel || t('modal.repoLabel') || 'Repositório GitHub';
                     btns += `
                         <a href="${data.repoUrl}" target="_blank" rel="noopener noreferrer"
                            class="project-btn project-btn-secondary">

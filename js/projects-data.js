@@ -260,6 +260,86 @@ window.PORTFOLIO_PROJECTS = {
         }
     },
 
+    essencial: {
+        isCorporate: false,
+        isOffline: false,
+        section: 'projects',
+        image: './images/projeto_essencial.svg',
+        repoUrl: 'https://github.com/MMaffi/Essencial-Releases/releases/latest',
+        downloads: [
+            {
+                icon: 'fab fa-windows',
+                label: 'Windows (.exe)',
+                url: 'https://github.com/MMaffi/Essencial-Releases/releases/download/v1.8.0/Essencial-Setup-1.8.0.exe',
+                primary: true
+            },
+            {
+                icon: 'fab fa-linux',
+                label: 'Linux (.deb)',
+                url: 'https://github.com/MMaffi/Essencial-Releases/releases/download/v1.8.0/essencial_1.8.0_amd64.deb'
+            },
+            {
+                icon: 'fab fa-linux',
+                label: 'Linux (.AppImage)',
+                url: 'https://github.com/MMaffi/Essencial-Releases/releases/download/v1.8.0/Essencial-1.8.0.AppImage'
+            }
+        ],
+        tech: [
+            'Electron 35',
+            'React 19',
+            'TypeScript',
+            'CodeMirror 6',
+            'SQLite WASM (sql.js)',
+            'Xterm.js & node-pty',
+            'Mermaid',
+            'Vite',
+            'Vitest',
+            'Electron Builder & Auto-Updater'
+        ],
+        pt: {
+            title: 'Essencial — Editor de Texto & Produtividade Desktop (Win & Linux)',
+            tagline: 'Editor local-first de alta velocidade com widgets inline, terminal embutido e auto-updater • v1.8.0',
+            badge: 'Desktop Multiplataforma • Windows & Linux',
+            repoLabel: 'Ver Releases (GitHub)',
+            meta: [
+                { icon: 'fa-tag', label: 'Versão Atual', value: 'v1.8.0 (26 releases)' },
+                { icon: 'fa-laptop', label: 'Plataformas', value: 'Windows (.exe) & Linux (.deb / AppImage)' },
+                { icon: 'fa-database', label: 'Armazenamento', value: '100% Offline • SQLite WASM' }
+            ],
+            description:
+                'Editor de texto desktop moderno, minimalista e 100% offline projetado para desenvolvedores, escritores e criadores que precisam organizar notas, tarefas e fluxos técnicos em um só lugar — combinando a velocidade do texto puro sobre CodeMirror 6 com dezenas de recursos interativos nativos e distribuição multiplataforma para Windows e Linux.',
+            highlights: [
+                'Motor CodeMirror 6 customizado com checkboxes interativos nativos, subtarefas hierárquicas com bloqueio inteligente, Sticky Pinned Lines (Alt+P), minimapa, blocos de código multi-linguagem, formatação XML/JSON e corretor ortográfico PT-BR/EN',
+                'Produtividade inline direto na linha: temporizador Pomodoro (@pomodoro), cronômetro progressivo (@crono), prazos naturais (@hoje, @amanha) e alarmes pontuais/recorrentes (@cada(30m), @toda(segunda)) com som harmônico e execução em segundo plano na bandeja (System Tray)',
+                'Cálculos matemáticos instantâneos estilo Soulver no meio do texto, Wikilinks bidirecionais ([[Nota]]), autocompletar inteligente estilo VS Code, Callouts visuais (> [!NOTE/TIP/WARNING]), diagramas Mermaid com lightbox e gravação de notas por voz',
+                'Mídia e contexto sem sair do editor: players embutidos para YouTube, Spotify e Google Maps, arrastar-e-soltar (drag & drop) de anexos ou abertura direta de arquivos locais (.md, .txt, .json, .xml, .todo) com salvamento direto no disco',
+                'Terminal integrado multi-abas real (Xterm.js + node-pty suportando PowerShell, CMD, Git Bash, WSL e shells Linux), Command Palette (Ctrl+Shift+P), Quick Open (Ctrl+P), abas múltiplas e Modo Zen',
+                'Persistência 100% local-first em SQLite relacional compilado para WebAssembly (sql.js) com exportação .md/.txt/.json, suíte de testes Vitest, auto-updater nativo (electron-updater) e pipeline de builds para Windows (.exe NSIS) e Linux (.deb e .AppImage)'
+            ]
+        },
+        en: {
+            title: 'Essencial — Cross-Platform Desktop Text & Productivity Editor',
+            tagline: 'Ultra-fast local-first editor with inline widgets, embedded terminal & auto-updater • v1.8.0',
+            badge: 'Cross-Platform Desktop • Windows & Linux',
+            repoLabel: 'All Releases (GitHub)',
+            meta: [
+                { icon: 'fa-tag', label: 'Latest Release', value: 'v1.8.0 (26 releases)' },
+                { icon: 'fa-laptop', label: 'Platforms', value: 'Windows (.exe) & Linux (.deb / AppImage)' },
+                { icon: 'fa-database', label: 'Persistence', value: '100% Offline • SQLite WASM' }
+            ],
+            description:
+                'Modern, fast, 100% local-first desktop text and productivity editor built for developers, writers, and creators who want more than a plain notepad — combining CodeMirror 6 speed with rich inline widgets, embedded terminal, and native cross-platform releases for Windows and Linux.',
+            highlights: [
+                'Customized CodeMirror 6 engine with native interactive checkboxes, hierarchical subtasks with smart completion guards, Sticky Pinned Lines (Alt+P), minimap, syntax-highlighted code blocks, XML/JSON formatting, and native PT-BR/EN spellchecking',
+                'Inline productivity right inside text: Pomodoro timers (@pomodoro), live stopwatches (@stopwatch), natural due dates, and one-time/recurring alarms with harmonic chime and background System Tray execution',
+                'Soulver-style inline math calculations, bidirectional Wikilinks ([[Note]]), VS Code-style Intellisense autocomplete, rich visual Callouts (> [!NOTE/TIP/WARNING]), Mermaid diagrams with fullscreen lightbox, and built-in voice recording',
+                'Embedded media & seamless file workflows: inline YouTube, Spotify, and Google Maps embeds, drag-and-drop media attachments, and Sublime-style file opening (.md, .txt, .json, .xml, .todo) with direct disk save',
+                'Real multi-tab integrated terminal (Xterm.js + node-pty supporting PowerShell, CMD, Git Bash, WSL, and Linux shells), Command Palette (Ctrl+Shift+P), Quick Open (Ctrl+P), multi-tabs, and Zen Mode',
+                '100% local-first relational persistence via SQLite compiled to WebAssembly (sql.js) with .md/.txt/.json export, Vitest test suite, native auto-updater (electron-updater), and automated builds for Windows (.exe NSIS) and Linux (.deb & .AppImage)'
+            ]
+        }
+    },
+
     sitelens: {
         isCorporate: false,
         isOffline: false,
