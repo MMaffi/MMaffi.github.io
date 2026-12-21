@@ -18,12 +18,25 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mmaffi.github.io/">
+    <meta property="og:site_name" content="MMaffi — Portfólio Profissional">
     <meta property="og:title" content="Mateus Maffi (MMaffi) — Engenheiro de Software &amp; Full-Stack">
     <meta property="og:description"
         content="Portfólio profissional de Mateus Maffi (MMaffi): plataformas SaaS multi-tenant corporativas na FX Sistemas, produtos próprios em produção, sistemas desktop e automações de alta performance.">
     <meta property="og:locale" content="pt_BR">
-    <meta property="og:image"
-        content="https://opengraph.b-cdn.net/production/images/9ddc00db-9a88-42df-a342-86b0cfccc08f.png?token=YBawf6cK5NRXPwZ58n42Wl1b8BX8E7I7sY0uM-wisI8&height=630&width=1200&expires=33270989846">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:image" content="https://mmaffi.github.io/images/og-cover.png">
+    <meta property="og:image:secure_url" content="https://mmaffi.github.io/images/og-cover.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Mateus Maffi — Engenharia Full-Stack &amp; SaaS Multi-Tenant">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mateus Maffi (MMaffi) — Engenheiro de Software &amp; Full-Stack">
+    <meta name="twitter:description"
+        content="Desenvolvedor Full-Stack na FX Sistemas: plataformas SaaS multi-tenant corporativas (FX Compras, FX Imóveis, FX Ouvidoria), Kyunfi SaaS e utilitários desktop.">
+    <meta name="twitter:image" content="https://mmaffi.github.io/images/og-cover.png">
 
     <!-- SEO & Crawling -->
     <link rel="canonical" href="https://mmaffi.github.io/">
@@ -167,8 +180,13 @@
     }
     </script>
 
-    <!-- Favicon -->
-    <link rel="icon" href="./images/MM_logo.png" type="image/png">
+    <!-- Favicon & PWA Manifest -->
+    <link rel="icon" href="./images/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="./images/icon-192.png">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="MMaffi">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -186,7 +204,7 @@
     <link rel="stylesheet" href="./css/layout.css">
     <link rel="stylesheet" href="./css/sections.css">
 
-    <!-- Instant Theme Bootstrap (prevents flash of wrong theme before first paint) -->
+    <!-- Instant Theme & Language Bootstrap (prevents flash before first paint) -->
     <script>
         (function () {
             try {
@@ -194,13 +212,17 @@
                 if (saved === 'light-mode') {
                     document.documentElement.classList.add('light-mode');
                 }
+                var savedLang = localStorage.getItem('lang');
+                if (savedLang === 'en') {
+                    document.documentElement.lang = 'en-US';
+                }
             } catch (_) {}
         })();
     </script>
 </head>
 
 <body>
-    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    <a href="#main-content" class="skip-link" data-i18n="nav.skip">Pular para o conteúdo principal</a>
 
     <!-- GPU-Composited Reading Progress Bar -->
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -224,34 +246,44 @@
                     <li class="nav-mobile-header">
                         <span class="nav-mobile-brand">MMaffi<span class="brand-dot">.</span></span>
                         <button type="button" class="icon-btn nav-mobile-close" id="mobile-menu-close"
-                            aria-label="Fechar menu de navegação">
+                            aria-label="Fechar menu de navegação" data-i18n-aria="nav.closeMenu">
                             <i class="fas fa-times" aria-hidden="true"></i>
                         </button>
                     </li>
-                    <li><a href="#home" class="nav-link active">Início</a></li>
-                    <li><a href="#about" class="nav-link">Sobre</a></li>
-                    <li><a href="#experience" class="nav-link">Experiência</a></li>
-                    <li><a href="#projects" class="nav-link">Projetos</a></li>
-                    <li><a href="#cta" class="nav-link">Serviços</a></li>
-                    <li><a href="#contact" class="nav-link">Contato</a></li>
+                    <li><a href="#home" class="nav-link active" data-i18n="nav.home">Início</a></li>
+                    <li><a href="#about" class="nav-link" data-i18n="nav.about">Sobre</a></li>
+                    <li><a href="#experience" class="nav-link" data-i18n="nav.experience">Experiência</a></li>
+                    <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Projetos</a></li>
+                    <li><a href="#cta" class="nav-link" data-i18n="nav.services">Serviços</a></li>
+                    <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contato</a></li>
                     <li class="nav-mobile-footer">
                         <a href="#contact" class="btn btn-primary btn-sm btn-block">
-                            <i class="fas fa-paper-plane" aria-hidden="true"></i> Falar Comigo
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                            <span data-i18n="nav.cta">Falar Comigo</span>
                         </a>
                     </li>
                 </ul>
             </nav>
 
             <div class="header-actions">
+                <div class="lang-toggle" role="group" aria-label="Selecionar idioma do portfólio"
+                    data-i18n-aria="nav.langAria">
+                    <button type="button" class="lang-btn is-active" data-lang-switch="pt" aria-pressed="true"
+                        title="Português (Brasil)">PT</button>
+                    <button type="button" class="lang-btn" data-lang-switch="en" aria-pressed="false"
+                        title="English (US)">EN</button>
+                </div>
                 <a href="#contact" class="header-cta">
-                    <i class="fas fa-paper-plane" aria-hidden="true"></i> Falar Comigo
+                    <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                    <span data-i18n="nav.cta">Falar Comigo</span>
                 </a>
                 <button type="button" class="icon-btn theme-toggle" id="theme-toggle"
                     aria-label="Alternar tema claro ou escuro" title="Alternar tema">
                     <i class="fas fa-moon" aria-hidden="true"></i>
                 </button>
                 <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn"
-                    aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="nav-menu">
+                    aria-label="Abrir menu de navegação" data-i18n-aria="nav.openMenu" aria-expanded="false"
+                    aria-controls="nav-menu">
                     <i class="fas fa-bars" aria-hidden="true"></i>
                 </button>
             </div>
@@ -268,14 +300,14 @@
                     <div class="hero-copy">
                         <div class="status-pill reveal is-visible">
                             <span class="status-dot" aria-hidden="true"></span>
-                            <span>Disponível para oportunidades Tech &amp; novos projetos</span>
+                            <span data-i18n="hero.status">Disponível para oportunidades Tech &amp; novos projetos</span>
                         </div>
 
-                        <h1 class="hero-title reveal is-visible">
+                        <h1 class="hero-title reveal is-visible" data-i18n-html="hero.title">
                             Engenharia <span class="text-gradient">Full-Stack</span> &amp; Soluções Digitais de Alto Impacto
                         </h1>
 
-                        <p class="hero-intro reveal is-visible">
+                        <p class="hero-intro reveal is-visible" data-i18n-html="hero.intro">
                             <span class="hero-greeting">Olá, sou o Mateus Maffi.</span>
                             Desenvolvedor Full-Stack na <strong>FX Sistemas</strong> arquitetando plataformas SaaS
                             multi-tenant corporativas, produtos próprios de alta precisão como o Kyunfi, sistemas
@@ -285,18 +317,22 @@
 
                         <div class="hero-actions reveal is-visible">
                             <a href="#experience" class="btn btn-primary">
-                                <i class="fas fa-building" aria-hidden="true"></i> Sistemas Corporativos
+                                <i class="fas fa-building" aria-hidden="true"></i>
+                                <span data-i18n="hero.ctaCorp">Sistemas Corporativos</span>
                             </a>
                             <a href="#projects" class="btn btn-secondary">
-                                <i class="fas fa-layer-group" aria-hidden="true"></i> Projetos Autorais
+                                <i class="fas fa-layer-group" aria-hidden="true"></i>
+                                <span data-i18n="hero.ctaProjects">Projetos Autorais</span>
                             </a>
-                            <a href="./public/MMaffi Currículo Versão PT-BR.pdf" class="btn btn-ghost" download>
-                                <i class="fas fa-file-arrow-down" aria-hidden="true"></i> Baixar CV
+                            <a href="./public/MMaffi Currículo Versão PT-BR.pdf" id="hero-cv-btn" class="btn btn-ghost"
+                                download>
+                                <i class="fas fa-file-arrow-down" aria-hidden="true"></i>
+                                <span data-i18n="hero.ctaCv">Baixar CV</span>
                             </a>
                         </div>
 
                         <div class="hero-socials reveal is-visible">
-                            <span class="hero-socials-label">Perfis:</span>
+                            <span class="hero-socials-label" data-i18n="hero.socialsLabel">Perfis:</span>
                             <a href="https://github.com/MMaffi" target="_blank" rel="noopener noreferrer"
                                 class="social-pill">
                                 <i class="fab fa-github" aria-hidden="true"></i> GitHub
@@ -446,29 +482,29 @@
                     <div class="metric-card">
                         <div class="metric-icon"><i class="fas fa-rocket" aria-hidden="true"></i></div>
                         <div>
-                            <span class="metric-value">15+ Sistemas</span>
-                            <span class="metric-label">SaaS Corporativos, Próprios &amp; Open Source</span>
+                            <span class="metric-value" data-i18n="hero.m1Val">15+ Sistemas</span>
+                            <span class="metric-label" data-i18n="hero.m1Label">SaaS Corporativos, Próprios &amp; Open Source</span>
                         </div>
                     </div>
                     <div class="metric-card">
                         <div class="metric-icon"><i class="fas fa-building" aria-hidden="true"></i></div>
                         <div>
-                            <span class="metric-value">FX Sistemas</span>
-                            <span class="metric-label">Dev Full-Stack • 3 Plataformas SaaS</span>
+                            <span class="metric-value" data-i18n="hero.m2Val">FX Sistemas</span>
+                            <span class="metric-label" data-i18n="hero.m2Label">Dev Full-Stack • 3 Plataformas SaaS</span>
                         </div>
                     </div>
                     <div class="metric-card">
                         <div class="metric-icon"><i class="fas fa-university" aria-hidden="true"></i></div>
                         <div>
-                            <span class="metric-value">UFMS</span>
-                            <span class="metric-label">Bacharelado em Sistemas de Informação</span>
+                            <span class="metric-value" data-i18n="hero.m3Val">UFMS</span>
+                            <span class="metric-label" data-i18n="hero.m3Label">Bacharelado em Sistemas de Informação</span>
                         </div>
                     </div>
                     <div class="metric-card">
                         <div class="metric-icon"><i class="fas fa-shield-alt" aria-hidden="true"></i></div>
                         <div>
-                            <span class="metric-value">Multi-Tenant</span>
-                            <span class="metric-label">Segurança, Compliance &amp; Clean Code</span>
+                            <span class="metric-value" data-i18n="hero.m4Val">Multi-Tenant</span>
+                            <span class="metric-label" data-i18n="hero.m4Label">Segurança, Compliance &amp; Clean Code</span>
                         </div>
                     </div>
                 </div>
@@ -481,9 +517,9 @@
         <section id="about" class="about">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-eyebrow">01 // Trajetória &amp; Competências</span>
-                    <h2>Sobre Mim</h2>
-                    <p class="section-subtitle">
+                    <span class="section-eyebrow" data-i18n="about.eyebrow">01 // Trajetória &amp; Competências</span>
+                    <h2 data-i18n="about.title">Sobre Mim</h2>
+                    <p class="section-subtitle" data-i18n="about.subtitle">
                         Base acadêmica sólida em Sistemas de Informação aliada à entrega prática de produtos digitais
                         completos e escaláveis.
                     </p>
@@ -491,15 +527,15 @@
 
                 <div class="about-grid">
                     <div class="about-copy reveal">
-                        <h3 class="about-lead">Olá, eu sou <span class="text-gradient">Mateus Maffi</span></h3>
-                        <p>
+                        <h3 class="about-lead" data-i18n-html="about.lead">Olá, eu sou <span class="text-gradient">Mateus Maffi</span></h3>
+                        <p data-i18n-html="about.p1">
                             Cultivo uma profunda paixão pela interseção entre engenharia de software, resolução de
                             problemas reais e música. Iniciei minha trajetória na programação aos 16 anos e atualmente
                             atuo como <strong>Desenvolvedor Full-Stack na FX Sistemas</strong> — posição alcançada via
                             promoção interna em julho de 2026 após mais de dois anos como Analista de Suporte Técnico —
                             além de arquitetar plataformas SaaS completas em produção.
                         </p>
-                        <p>
+                        <p data-i18n-html="about.p2">
                             A música me acompanha desde os seis anos de idade — incluindo experiência como instrutor
                             musical — moldando disciplina, atenção aos detalhes e comunicação clara em equipe.
                             Atualmente curso <strong>Sistemas de Informação</strong> na <strong>Universidade Federal de
@@ -511,29 +547,29 @@
                             <div class="pillar-card">
                                 <div class="pillar-icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></div>
                                 <div>
-                                    <h4>Sistemas de Informação</h4>
-                                    <p>UFMS • Campus Três Lagoas</p>
+                                    <h4 data-i18n="about.p1Title">Sistemas de Informação</h4>
+                                    <p data-i18n="about.p1Desc">UFMS • Campus Três Lagoas</p>
                                 </div>
                             </div>
                             <div class="pillar-card">
                                 <div class="pillar-icon"><i class="fas fa-layer-group" aria-hidden="true"></i></div>
                                 <div>
-                                    <h4>Engenharia Full-Stack</h4>
-                                    <p>Next.js, React, TS, Node &amp; Python</p>
+                                    <h4 data-i18n="about.p2Title">Engenharia Full-Stack</h4>
+                                    <p data-i18n="about.p2Desc">Next.js, React, TS, Node &amp; Python</p>
                                 </div>
                             </div>
                             <div class="pillar-card">
                                 <div class="pillar-icon"><i class="fas fa-lock" aria-hidden="true"></i></div>
                                 <div>
-                                    <h4>Arquitetura &amp; Segurança</h4>
-                                    <p>Transações ACID, 2FA, JWT &amp; Zod</p>
+                                    <h4 data-i18n="about.p3Title">Arquitetura &amp; Segurança</h4>
+                                    <p data-i18n="about.p3Desc">Transações ACID, 2FA, JWT &amp; Zod</p>
                                 </div>
                             </div>
                             <div class="pillar-card">
                                 <div class="pillar-icon"><i class="fas fa-check-double" aria-hidden="true"></i></div>
                                 <div>
-                                    <h4>Foco em Produto Real</h4>
-                                    <p>SaaS, PWAs, Desktop GUI &amp; Automação</p>
+                                    <h4 data-i18n="about.p4Title">Foco em Produto Real</h4>
+                                    <p data-i18n="about.p4Desc">SaaS, PWAs, Desktop GUI &amp; Automação</p>
                                 </div>
                             </div>
                         </div>
@@ -542,7 +578,7 @@
                             <div class="stack-card">
                                 <div class="stack-card-title">
                                     <i class="fas fa-laptop-code" aria-hidden="true"></i>
-                                    Frontend, UI/UX &amp; Aplicações PWA
+                                    <span data-i18n="about.stack1">Frontend, UI/UX &amp; Aplicações PWA</span>
                                 </div>
                                 <div class="skill-tags">
                                     <span class="skill-tag"><i class="fas fa-layer-group" aria-hidden="true"></i> Next.js 16 (App Router)</span>
@@ -559,7 +595,7 @@
                             <div class="stack-card">
                                 <div class="stack-card-title">
                                     <i class="fas fa-server" aria-hidden="true"></i>
-                                    Backend, Arquitetura Multi-Tenant, Segurança &amp; Desktop
+                                    <span data-i18n="about.stack2">Backend, Arquitetura Multi-Tenant, Segurança &amp; Desktop</span>
                                 </div>
                                 <div class="skill-tags">
                                     <span class="skill-tag"><i class="fab fa-node-js" aria-hidden="true"></i> Node.js &amp; Server Actions</span>
@@ -576,7 +612,7 @@
                             <div class="stack-card">
                                 <div class="stack-card-title">
                                     <i class="fas fa-database" aria-hidden="true"></i>
-                                    Bancos de Dados, ORMs, Cloud Storage &amp; Qualidade
+                                    <span data-i18n="about.stack3">Bancos de Dados, ORMs, Cloud Storage &amp; Qualidade</span>
                                 </div>
                                 <div class="skill-tags">
                                     <span class="skill-tag"><i class="fas fa-database" aria-hidden="true"></i> MySQL &amp; PostgreSQL</span>
@@ -592,10 +628,12 @@
 
                         <div class="about-actions">
                             <a href="./public/MMaffi Currículo Versão PT-BR.pdf" class="btn btn-primary" download>
-                                <i class="fas fa-file-arrow-down" aria-hidden="true"></i> Currículo Completo (PT-BR)
+                                <i class="fas fa-file-arrow-down" aria-hidden="true"></i>
+                                <span data-i18n="about.cvPt">Currículo Completo (PT-BR)</span>
                             </a>
                             <a href="./public/MMaffi Currículo Versão EN-US.pdf" class="btn btn-secondary" download>
-                                <i class="fas fa-globe-americas" aria-hidden="true"></i> Download Resume (EN-US)
+                                <i class="fas fa-globe-americas" aria-hidden="true"></i>
+                                <span data-i18n="about.cvEn">Download Resume (EN-US)</span>
                             </a>
                         </div>
                     </div>
@@ -614,29 +652,30 @@
                             <div class="profile-card-head">
                                 <span class="profile-name">Mateus Maffi</span>
                                 <span class="profile-badge">
-                                    <i class="fas fa-check-circle" aria-hidden="true"></i> Open to Work
+                                    <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                    <span data-i18n="about.badgeOpen">Open to Work</span>
                                 </span>
                             </div>
                             <ul class="profile-meta-list">
                                 <li>
                                     <i class="fas fa-briefcase" aria-hidden="true"></i>
-                                    <span><strong>Cargo Atual:</strong> Desenvolvedor Full-Stack • FX Sistemas</span>
+                                    <span data-i18n-html="about.metaRole"><strong>Cargo Atual:</strong> Desenvolvedor Full-Stack • FX Sistemas</span>
                                 </li>
                                 <li>
                                     <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                                    <span><strong>Localização:</strong> Mirandópolis, SP — Brasil</span>
+                                    <span data-i18n-html="about.metaLoc"><strong>Localização:</strong> Mirandópolis, SP — Brasil</span>
                                 </li>
                                 <li>
                                     <i class="fas fa-graduation-cap" aria-hidden="true"></i>
-                                    <span><strong>Graduação:</strong> Sistemas de Informação (UFMS)</span>
+                                    <span data-i18n-html="about.metaEdu"><strong>Graduação:</strong> Sistemas de Informação (UFMS)</span>
                                 </li>
                                 <li>
                                     <i class="fas fa-code" aria-hidden="true"></i>
-                                    <span><strong>Especialidade:</strong> Full-Stack Web, SaaS &amp; Python Desktop</span>
+                                    <span data-i18n-html="about.metaSpec"><strong>Especialidade:</strong> Full-Stack Web, SaaS &amp; Python Desktop</span>
                                 </li>
                                 <li>
                                     <i class="fas fa-envelope" aria-hidden="true"></i>
-                                    <span><strong>Contato:</strong> mm.maffi@outlook.com</span>
+                                    <span data-i18n-html="about.metaEmail"><strong>Contato:</strong> mm.maffi@outlook.com</span>
                                 </li>
                             </ul>
                         </div>
@@ -651,9 +690,9 @@
         <section id="experience" class="experience">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-eyebrow">02 // Experiência &amp; Engenharia Corporativa</span>
-                    <h2>Atuação na <span class="text-gradient">FX Sistemas</span></h2>
-                    <p class="section-subtitle">
+                    <span class="section-eyebrow" data-i18n="exp.eyebrow">02 // Experiência &amp; Engenharia Corporativa</span>
+                    <h2 data-i18n-html="exp.title">Atuação na <span class="text-gradient">FX Sistemas</span></h2>
+                    <p class="section-subtitle" data-i18n="exp.subtitle">
                         Trajetória de evolução interna do suporte técnico à engenharia Full-Stack, arquitetando e
                         desenvolvendo plataformas SaaS multi-tenant corporativas de ponta a ponta.
                     </p>
@@ -670,17 +709,18 @@
                                 <div class="career-company-row">
                                     <h3>FX Sistemas</h3>
                                     <span class="career-status-badge">
-                                        <i class="fas fa-circle" aria-hidden="true"></i> Atual
+                                        <i class="fas fa-circle" aria-hidden="true"></i>
+                                        <span data-i18n="exp.current">Atual</span>
                                     </span>
                                 </div>
-                                <p class="career-meta">Mirandópolis, SP • Jan 2024 – Atual • Promoção Interna em Jul 2026</p>
+                                <p class="career-meta" data-i18n="exp.fxMeta">Mirandópolis, SP • Jan 2024 – Atual • Promoção Interna em Jul 2026</p>
                             </div>
                         </div>
 
                         <div class="career-pillars">
-                            <span class="career-chip"><i class="fas fa-layer-group" aria-hidden="true"></i> 3 Plataformas SaaS B2B</span>
-                            <span class="career-chip"><i class="fas fa-database" aria-hidden="true"></i> DB-per-Tenant Isolado</span>
-                            <span class="career-chip"><i class="fas fa-shield-alt" aria-hidden="true"></i> RBAC, 2FA &amp; LGPD</span>
+                            <span class="career-chip"><i class="fas fa-layer-group" aria-hidden="true"></i> <span data-i18n="exp.chip1">3 Plataformas SaaS B2B</span></span>
+                            <span class="career-chip"><i class="fas fa-database" aria-hidden="true"></i> <span data-i18n="exp.chip2">DB-per-Tenant Isolado</span></span>
+                            <span class="career-chip"><i class="fas fa-shield-alt" aria-hidden="true"></i> <span data-i18n="exp.chip3">RBAC, 2FA &amp; LGPD</span></span>
                         </div>
                     </div>
 
@@ -689,10 +729,10 @@
                             <div class="timeline-marker" aria-hidden="true"></div>
                             <div class="timeline-content">
                                 <div class="timeline-head">
-                                    <h4>Desenvolvedor Full-Stack</h4>
-                                    <span class="timeline-period">Jul 2026 – Atual</span>
+                                    <h4 data-i18n="exp.roleFsTitle">Desenvolvedor Full-Stack</h4>
+                                    <span class="timeline-period" data-i18n="exp.roleFsPeriod">Jul 2026 – Atual</span>
                                 </div>
-                                <p>
+                                <p data-i18n-html="exp.roleFsDesc">
                                     Desenvolvimento completo de plataformas SaaS multi-tenant corporativas em
                                     <strong>Next.js 16, React 19, TypeScript, Prisma ORM e MySQL</strong> — liderando
                                     modelagem relacional isolada por cliente, APIs, Server Actions, integrações fiscais e
@@ -705,10 +745,10 @@
                             <div class="timeline-marker" aria-hidden="true"></div>
                             <div class="timeline-content">
                                 <div class="timeline-head">
-                                    <h4>Analista de Suporte Técnico</h4>
-                                    <span class="timeline-period">Jan 2024 – Jun 2026</span>
+                                    <h4 data-i18n="exp.roleSupTitle">Analista de Suporte Técnico</h4>
+                                    <span class="timeline-period" data-i18n="exp.roleSupPeriod">Jan 2024 – Jun 2026</span>
                                 </div>
-                                <p>
+                                <p data-i18n="exp.roleSupDesc">
                                     Diagnóstico e resolução de incidentes críticos em sistemas corporativos e bancos SQL,
                                     investigação de causas raiz e documentação técnica junto ao time de engenharia —
                                     construindo forte domínio de regras de negócio que impulsionou a promoção interna.
@@ -722,13 +762,14 @@
                 <div class="corp-showcase-head reveal">
                     <div>
                         <span class="corp-kicker">
-                            <i class="fas fa-code-branch" aria-hidden="true"></i> Sistemas Desenvolvidos na Empresa
+                            <i class="fas fa-code-branch" aria-hidden="true"></i>
+                            <span data-i18n="exp.corpKicker">Sistemas Desenvolvidos na Empresa</span>
                         </span>
-                        <h3>Plataformas Corporativas Engenheiradas</h3>
+                        <h3 data-i18n="exp.corpTitle">Plataformas Corporativas Engenheiradas</h3>
                     </div>
                     <div class="corp-disclaimer" role="note">
                         <i class="fas fa-lock" aria-hidden="true"></i>
-                        <span>
+                        <span data-i18n-html="exp.corpDisclaimer">
                             <strong>Propriedade intelectual da FX Sistemas.</strong> Desenvolvidos por mim em atuação
                             profissional — código-fonte, clientes e ambientes são privados; abaixo constam apenas a
                             arquitetura e competências técnicas aplicadas.
@@ -746,7 +787,8 @@
                                     <i class="fas fa-building" aria-hidden="true"></i> FX Sistemas • B2B
                                 </span>
                                 <span class="badge-pill badge-private">
-                                    <i class="fas fa-lock" aria-hidden="true"></i> Privado
+                                    <i class="fas fa-lock" aria-hidden="true"></i>
+                                    <span data-i18n="exp.badgePrivate">Privado</span>
                                 </span>
                             </div>
                             <img src="./images/projeto_fx_compras.svg"
@@ -754,17 +796,17 @@
                                 width="800" height="500" loading="lazy" decoding="async">
                         </div>
                         <div class="corp-body">
-                            <span class="corp-domain">Suprimentos, Cotações &amp; Financeiro</span>
+                            <span class="corp-domain" data-i18n="exp.comprasDomain">Suprimentos, Cotações &amp; Financeiro</span>
                             <h4 class="corp-title">FX Compras</h4>
-                            <p class="corp-desc">
+                            <p class="corp-desc" data-i18n="exp.comprasDesc">
                                 Plataforma SaaS B2B multi-tenant que governa a esteira completa de compras corporativas —
                                 de requisições por centro de custo e equalização de cotações a conferência com NF-e,
                                 contas a pagar e conciliação bancária.
                             </p>
                             <ul class="corp-highlights">
-                                <li><i class="fas fa-check" aria-hidden="true"></i> Isolamento físico <strong>Database-per-Tenant</strong> com painel Master</li>
-                                <li><i class="fas fa-check" aria-hidden="true"></i> Mapa comparativo, alçadas de aprovação e leitura XML NF-e / DANFE</li>
-                                <li><i class="fas fa-check" aria-hidden="true"></i> Extratos <strong>OFX</strong>, <strong>CNAB 240</strong>, RBAC e auditoria automática</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n-html="exp.comprasH1">Isolamento físico <strong>Database-per-Tenant</strong> com painel Master</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n-html="exp.comprasH2">Mapa comparativo, alçadas de aprovação e leitura XML NF-e / DANFE</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n-html="exp.comprasH3">Extratos <strong>OFX</strong>, <strong>CNAB 240</strong>, RBAC e auditoria automática</span></li>
                             </ul>
                             <div class="project-tech">
                                 <span class="tech-tag">Next.js 16</span>
@@ -777,7 +819,8 @@
                             <div class="project-links">
                                 <button type="button" class="project-btn project-btn-corporate"
                                     data-project-modal="fx-compras">
-                                    <i class="fas fa-sitemap" aria-hidden="true"></i> Ver Arquitetura &amp; Detalhes
+                                    <i class="fas fa-sitemap" aria-hidden="true"></i>
+                                    <span data-i18n="exp.btnDetails">Ver Arquitetura &amp; Detalhes</span>
                                 </button>
                             </div>
                         </div>
@@ -791,7 +834,8 @@
                                     <i class="fas fa-building" aria-hidden="true"></i> FX Sistemas • Monorepo
                                 </span>
                                 <span class="badge-pill badge-private">
-                                    <i class="fas fa-lock" aria-hidden="true"></i> Privado
+                                    <i class="fas fa-lock" aria-hidden="true"></i>
+                                    <span data-i18n="exp.badgePrivate">Privado</span>
                                 </span>
                             </div>
                             <img src="./images/projeto_fx_imoveis.svg"
@@ -799,17 +843,17 @@
                                 width="800" height="500" loading="lazy" decoding="async">
                         </div>
                         <div class="corp-body">
-                            <span class="corp-domain">CRM Imobiliário, Vistorias &amp; White-Label</span>
+                            <span class="corp-domain" data-i18n="exp.imoveisDomain">CRM Imobiliário, Vistorias &amp; White-Label</span>
                             <h4 class="corp-title">FX Imóveis</h4>
-                            <p class="corp-desc">
+                            <p class="corp-desc" data-i18n="exp.imoveisDesc">
                                 Ecossistema SaaS modular em monorepo para gestão completa de imobiliárias: CRM Kanban,
                                 carteira de imóveis, contratos, vistorias mobile-first, emissão fiscal eletrônica e
                                 vitrine pública white-label automática.
                             </p>
                             <ul class="corp-highlights">
-                                <li><i class="fas fa-check" aria-hidden="true"></i> <strong>Monorepo</strong> com bancos Master/Tenant isolados por subdomínio</li>
-                                <li><i class="fas fa-check" aria-hidden="true"></i> CRM Kanban Drag &amp; Drop, agenda 360° e vitrine pública tematizável</li>
-                                <li><i class="fas fa-check" aria-hidden="true"></i> Vistorias mobile + <strong>Cloudflare R2</strong> + laudos PDF &amp; <strong>NFS-e XML</strong></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n-html="exp.imoveisH1"><strong>Monorepo</strong> com bancos Master/Tenant isolados por subdomínio</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n-html="exp.imoveisH2">CRM Kanban Drag &amp; Drop, agenda 360° e vitrine pública tematizável</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n-html="exp.imoveisH3">Vistorias mobile + <strong>Cloudflare R2</strong> + laudos PDF &amp; <strong>NFS-e XML</strong></span></li>
                             </ul>
                             <div class="project-tech">
                                 <span class="tech-tag">Next.js 16</span>
@@ -822,7 +866,8 @@
                             <div class="project-links">
                                 <button type="button" class="project-btn project-btn-corporate"
                                     data-project-modal="fx-imoveis">
-                                    <i class="fas fa-sitemap" aria-hidden="true"></i> Ver Arquitetura &amp; Detalhes
+                                    <i class="fas fa-sitemap" aria-hidden="true"></i>
+                                    <span data-i18n="exp.btnDetails">Ver Arquitetura &amp; Detalhes</span>
                                 </button>
                             </div>
                         </div>
@@ -836,7 +881,8 @@
                                     <i class="fas fa-building" aria-hidden="true"></i> FX Sistemas • Compliance
                                 </span>
                                 <span class="badge-pill badge-private">
-                                    <i class="fas fa-lock" aria-hidden="true"></i> Privado
+                                    <i class="fas fa-lock" aria-hidden="true"></i>
+                                    <span data-i18n="exp.badgePrivate">Privado</span>
                                 </span>
                             </div>
                             <img src="./images/projeto_fx_ouvidoria.svg"
@@ -844,17 +890,17 @@
                                 width="800" height="500" loading="lazy" decoding="async">
                         </div>
                         <div class="corp-body">
-                            <span class="corp-domain">Canal de Ética, LGPD &amp; Segurança</span>
+                            <span class="corp-domain" data-i18n="exp.ouvidoriaDomain">Canal de Ética, LGPD &amp; Segurança</span>
                             <h4 class="corp-title">FX Ouvidoria</h4>
-                            <p class="corp-desc">
+                            <p class="corp-desc" data-i18n="exp.ouvidoriaDesc">
                                 Plataforma corporativa de Canal de Ética e Ouvidoria em 3 camadas alinhada à LGPD e
                                 ISO 37002, com relatos anônimos por texto ou voz, triagem assistida por IA e documentos
                                 probatórios com selo SHA-256.
                             </p>
                             <ul class="corp-highlights">
-                                <li><i class="fas fa-check" aria-hidden="true"></i> Sanitização automática de <strong>EXIF/GPS</strong>, PDF, SVG e vídeo MP4</li>
-                                <li><i class="fas fa-check" aria-hidden="true"></i> Relato por voz com IA, diálogo via <strong>PIN/OTP</strong> e login <strong>2FA</strong></li>
-                                <li><i class="fas fa-check" aria-hidden="true"></i> Proxy privado R2, dossiês PDF <strong>SHA-256</strong> e testes de compliance</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n-html="exp.ouvidoriaH1">Sanitização automática de <strong>EXIF/GPS</strong>, PDF, SVG e vídeo MP4</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n-html="exp.ouvidoriaH2">Relato por voz com IA, diálogo via <strong>PIN/OTP</strong> e login <strong>2FA</strong></span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n-html="exp.ouvidoriaH3">Proxy privado R2, dossiês PDF <strong>SHA-256</strong> e testes de compliance</span></li>
                             </ul>
                             <div class="project-tech">
                                 <span class="tech-tag">Next.js 16</span>
@@ -867,11 +913,108 @@
                             <div class="project-links">
                                 <button type="button" class="project-btn project-btn-corporate"
                                     data-project-modal="fx-ouvidoria">
-                                    <i class="fas fa-sitemap" aria-hidden="true"></i> Ver Arquitetura &amp; Detalhes
+                                    <i class="fas fa-sitemap" aria-hidden="true"></i>
+                                    <span data-i18n="exp.btnDetails">Ver Arquitetura &amp; Detalhes</span>
                                 </button>
                             </div>
                         </div>
                     </article>
+                </div>
+
+                <!-- Academic Education, Teaching Soft Skills & Certifications Block -->
+                <div class="credentials-block reveal">
+                    <div class="credentials-head">
+                        <span class="corp-kicker">
+                            <i class="fas fa-award" aria-hidden="true"></i>
+                            <span data-i18n="cred.kicker">Base Acadêmica, Didática &amp; Qualificações</span>
+                        </span>
+                        <h3 data-i18n="cred.title">Formação, Certificações &amp; Soft Skills</h3>
+                    </div>
+
+                    <div class="credentials-grid">
+                        <!-- Card 1: Education -->
+                        <div class="credential-card">
+                            <div class="credential-top">
+                                <div class="credential-icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></div>
+                                <span class="credential-pill is-emerald" data-i18n="cred.eduBadge">Em Andamento</span>
+                            </div>
+                            <span class="credential-kicker" data-i18n="cred.eduTitle">Formação Acadêmica</span>
+                            <h4 data-i18n="cred.eduDegree">Bacharelado em Sistemas de Informação</h4>
+                            <p class="credential-org" data-i18n="cred.eduSchool">Universidade Federal de Mato Grosso do Sul (UFMS) • Campus Três Lagoas (CPTL)</p>
+                            <span class="credential-period" data-i18n="cred.eduPeriod">Mar 2025 – Atual</span>
+                            <p class="credential-desc" data-i18n="cred.eduDesc">
+                                Formação universitária voltada a Engenharia de Software, Modelagem de Bancos de Dados,
+                                Estruturas de Dados, Redes e Arquitetura de Sistemas.
+                            </p>
+                            <div class="credential-tags">
+                                <span class="credential-tag" data-i18n="cred.eduTag1">Engenharia de Software</span>
+                                <span class="credential-tag" data-i18n="cred.eduTag2">Bancos de Dados</span>
+                                <span class="credential-tag" data-i18n="cred.eduTag3">Estruturas &amp; Algoritmos</span>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Teaching Experience & Soft Skills -->
+                        <div class="credential-card">
+                            <div class="credential-top">
+                                <div class="credential-icon"><i class="fas fa-music" aria-hidden="true"></i></div>
+                                <span class="credential-pill" data-i18n="cred.softBadge">3 Anos de Ensino</span>
+                            </div>
+                            <span class="credential-kicker" data-i18n="cred.softTitle">Didática &amp; Soft Skills</span>
+                            <h4 data-i18n="cred.softRole">Professor de Música — Escola de Música</h4>
+                            <p class="credential-org" data-i18n="cred.softOrg">Mirandópolis, SP • Jan 2021 – Dez 2023</p>
+                            <p class="credential-desc" data-i18n="cred.softDesc">
+                                Após 12 anos de formação musical, atuei por 3 anos no ensino prático e teórico —
+                                fortalecendo comunicação técnica clara, escuta ativa, disciplina e colaboração em equipe.
+                            </p>
+                            <div class="credential-tags">
+                                <span class="credential-tag" data-i18n="cred.softTag1">Comunicação Clara</span>
+                                <span class="credential-tag" data-i18n="cred.softTag2">Visão de Negócio</span>
+                                <span class="credential-tag" data-i18n="cred.softTag3">Ownership &amp; Autonomia</span>
+                                <span class="credential-tag" data-i18n="cred.softTag4">Didática Técnica</span>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Certifications & Languages -->
+                        <div class="credential-card">
+                            <div class="credential-top">
+                                <div class="credential-icon"><i class="fas fa-certificate" aria-hidden="true"></i></div>
+                                <span class="credential-pill is-cyan" data-i18n="cred.certBadge">Qualificações</span>
+                            </div>
+                            <span class="credential-kicker" data-i18n="cred.certTitle">Certificações &amp; Idiomas</span>
+
+                            <div class="cert-list">
+                                <div class="cert-row">
+                                    <div>
+                                        <strong data-i18n="cred.cert1Name">Jornada Python</strong>
+                                        <span data-i18n="cred.cert1Meta">Hashtag Treinamentos • Mar 2024</span>
+                                    </div>
+                                    <i class="fas fa-check-circle cert-check" aria-hidden="true"></i>
+                                </div>
+                            </div>
+
+                            <div class="lang-bars">
+                                <div class="lang-bar-item">
+                                    <div class="lang-bar-head">
+                                        <strong data-i18n="cred.langPt">Português</strong>
+                                        <span data-i18n="cred.langPtLvl">Nativo</span>
+                                    </div>
+                                    <div class="lang-bar-track"><span class="lang-bar-fill" style="width: 100%;"></span></div>
+                                </div>
+                                <div class="lang-bar-item">
+                                    <div class="lang-bar-head">
+                                        <strong data-i18n="cred.langEn">Inglês</strong>
+                                        <span data-i18n="cred.langEnLvl">Técnico / Profissional</span>
+                                    </div>
+                                    <div class="lang-bar-track"><span class="lang-bar-fill is-cyan" style="width: 78%;"></span></div>
+                                </div>
+                            </div>
+
+                            <p class="credential-avail">
+                                <i class="fas fa-globe" aria-hidden="true"></i>
+                                <span data-i18n-html="cred.availText">Disponível para atuação <strong>remota ou híbrida</strong> e colaboração em equipes distribuídas.</span>
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -882,9 +1025,9 @@
         <section id="projects" class="projects">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-eyebrow">03 // Projetos Autorais &amp; Open Source</span>
-                    <h2>Projetos Pessoais em Destaque</h2>
-                    <p class="section-subtitle">
+                    <span class="section-eyebrow" data-i18n="proj.eyebrow">03 // Projetos Autorais &amp; Open Source</span>
+                    <h2 data-i18n="proj.title">Projetos Pessoais em Destaque</h2>
+                    <p class="section-subtitle" data-i18n-html="proj.subtitle">
                         Produtos autorais e ferramentas open source projetados da arquitetura ao deploy: plataformas
                         SaaS financeiras, auditores técnicos, ferramentas fiscais, utilitários desktop e estudos de caso.
                         Os sistemas corporativos desenvolvidos na FX Sistemas estão detalhados em
@@ -896,16 +1039,16 @@
                 <div class="projects-controls reveal">
                     <div class="filter-tabs" role="tablist" aria-label="Filtrar projetos por categoria">
                         <button type="button" class="tab-btn active" data-filter="all" role="tab" aria-selected="true">
-                            <i class="fas fa-layer-group" aria-hidden="true"></i> Todos <span class="tab-count">12</span>
+                            <i class="fas fa-layer-group" aria-hidden="true"></i> <span data-i18n="proj.tabAll">Todos</span> <span class="tab-count">12</span>
                         </button>
                         <button type="button" class="tab-btn" data-filter="web" role="tab" aria-selected="false">
-                            <i class="fas fa-globe" aria-hidden="true"></i> Web &amp; SaaS <span class="tab-count">9</span>
+                            <i class="fas fa-globe" aria-hidden="true"></i> <span data-i18n="proj.tabWeb">Web &amp; SaaS</span> <span class="tab-count">9</span>
                         </button>
                         <button type="button" class="tab-btn" data-filter="desktop" role="tab" aria-selected="false">
-                            <i class="fas fa-desktop" aria-hidden="true"></i> Desktop <span class="tab-count">2</span>
+                            <i class="fas fa-desktop" aria-hidden="true"></i> <span data-i18n="proj.tabDesktop">Desktop</span> <span class="tab-count">2</span>
                         </button>
                         <button type="button" class="tab-btn" data-filter="scripts" role="tab" aria-selected="false">
-                            <i class="fas fa-terminal" aria-hidden="true"></i> Scripts <span class="tab-count">1</span>
+                            <i class="fas fa-terminal" aria-hidden="true"></i> <span data-i18n="proj.tabScripts">Scripts</span> <span class="tab-count">1</span>
                         </button>
                     </div>
 
@@ -913,6 +1056,7 @@
                         <i class="fas fa-search project-search-icon" aria-hidden="true"></i>
                         <input type="text" id="project-search-input" class="project-search-input"
                             placeholder="Buscar por nome ou tecnologia (Next.js, Python, SQL...)"
+                            data-i18n-placeholder="proj.searchPh" data-i18n-aria="proj.searchAria"
                             aria-label="Buscar projetos por nome ou tecnologia">
                         <button type="button" id="project-search-clear" class="project-search-clear"
                             aria-label="Limpar busca">
@@ -923,7 +1067,7 @@
 
                 <div class="projects-status-bar reveal">
                     <span id="projects-count-label">Exibindo 12 de 12 projetos</span>
-                    <span>Projetos com demo online listados primeiro • Cases offline ao final</span>
+                    <span data-i18n="proj.statusHint">Projetos com demo online listados primeiro • Cases offline ao final</span>
                 </div>
 
                 <!-- Projects Grid -->
@@ -934,10 +1078,10 @@
                         <div class="project-media">
                             <div class="project-badges">
                                 <span class="badge-pill badge-category">
-                                    <i class="fas fa-globe" aria-hidden="true"></i> SaaS &amp; PWA Financeiro
+                                    <i class="fas fa-globe" aria-hidden="true"></i> <span data-i18n="proj.badgeSaas">SaaS &amp; PWA Financeiro</span>
                                 </span>
                                 <span class="badge-pill badge-flagship">
-                                    <i class="fas fa-star" aria-hidden="true"></i> Destaque Principal
+                                    <i class="fas fa-star" aria-hidden="true"></i> <span data-i18n="proj.badgeFlagship">Destaque Principal</span>
                                 </span>
                             </div>
                             <img src="./images/projeto_kyunfi.webp"
@@ -946,7 +1090,7 @@
                         </div>
                         <div class="project-body">
                             <h3 class="project-title">Kyunfi</h3>
-                            <p class="project-desc">
+                            <p class="project-desc" data-i18n-html="proj.kyunfiDesc">
                                 Plataforma SaaS completa de gestão financeira pessoal com motor matemático exclusivo de
                                 <strong>Disponível Seguro (Safe to Spend)</strong>, fluxo de caixa preditivo a 90 dias,
                                 controle de faturas, metas blindadas, transações ACID no MySQL e segurança com
@@ -965,11 +1109,11 @@
                             <div class="project-links">
                                 <a href="https://kyunfi.com.br" target="_blank" rel="noopener noreferrer"
                                     class="project-btn project-btn-primary">
-                                    <i class="fas fa-external-link-alt" aria-hidden="true"></i> Acessar Plataforma
+                                    <i class="fas fa-external-link-alt" aria-hidden="true"></i> <span data-i18n="proj.btnAccess">Acessar Plataforma</span>
                                 </a>
                                 <button type="button" class="project-btn project-btn-secondary"
                                     data-project-modal="kyunfi">
-                                    <i class="fas fa-sitemap" aria-hidden="true"></i> Detalhes Técnicos
+                                    <i class="fas fa-sitemap" aria-hidden="true"></i> <span data-i18n="proj.btnDetails">Detalhes Técnicos</span>
                                 </button>
                             </div>
                         </div>
@@ -980,10 +1124,10 @@
                         <div class="project-media">
                             <div class="project-badges">
                                 <span class="badge-pill badge-category">
-                                    <i class="fas fa-globe" aria-hidden="true"></i> Aplicação Web
+                                    <i class="fas fa-globe" aria-hidden="true"></i> <span data-i18n="proj.badgeWeb">Aplicação Web</span>
                                 </span>
                                 <span class="badge-pill badge-live">
-                                    <i class="fas fa-bolt" aria-hidden="true"></i> Online
+                                    <i class="fas fa-bolt" aria-hidden="true"></i> <span data-i18n="proj.badgeLive">Online</span>
                                 </span>
                             </div>
                             <img src="./images/projeto_sitelens.webp" alt="SiteLens — Auditoria Técnica de Sites"
@@ -991,7 +1135,7 @@
                         </div>
                         <div class="project-body">
                             <h3 class="project-title">SiteLens</h3>
-                            <p class="project-desc">
+                            <p class="project-desc" data-i18n="proj.sitelensDesc">
                                 Plataforma moderna para auditoria técnica de sites em tempo real: análise de Segurança
                                 HTTP, Core Web Vitals, SEO técnico e acessibilidade WCAG 2.1.
                             </p>
@@ -1005,11 +1149,11 @@
                             <div class="project-links">
                                 <a href="https://site-lens-pro.vercel.app/" target="_blank" rel="noopener noreferrer"
                                     class="project-btn project-btn-primary">
-                                    <i class="fas fa-external-link-alt" aria-hidden="true"></i> Ver Demo
+                                    <i class="fas fa-external-link-alt" aria-hidden="true"></i> <span data-i18n="proj.btnDemo">Ver Demo</span>
                                 </a>
                                 <button type="button" class="project-btn project-btn-secondary"
                                     data-project-modal="sitelens">
-                                    <i class="fas fa-sitemap" aria-hidden="true"></i> Detalhes Técnicos
+                                    <i class="fas fa-sitemap" aria-hidden="true"></i> <span data-i18n="proj.btnDetails">Detalhes Técnicos</span>
                                 </button>
                             </div>
                         </div>
@@ -1020,10 +1164,10 @@
                         <div class="project-media">
                             <div class="project-badges">
                                 <span class="badge-pill badge-category">
-                                    <i class="fas fa-globe" aria-hidden="true"></i> Aplicação Web
+                                    <i class="fas fa-globe" aria-hidden="true"></i> <span data-i18n="proj.badgeWeb">Aplicação Web</span>
                                 </span>
                                 <span class="badge-pill badge-live">
-                                    <i class="fas fa-bolt" aria-hidden="true"></i> Online
+                                    <i class="fas fa-bolt" aria-hidden="true"></i> <span data-i18n="proj.badgeLive">Online</span>
                                 </span>
                             </div>
                             <img src="./images/projeto_cnpjfinder.webp" alt="CNPJ Finder" width="1000" height="558"
@@ -1031,7 +1175,7 @@
                         </div>
                         <div class="project-body">
                             <h3 class="project-title">CNPJ Finder</h3>
-                            <p class="project-desc">
+                            <p class="project-desc" data-i18n="proj.cnpjDesc">
                                 Plataforma ágil para consulta instantânea de dados empresariais, quadro societário,
                                 CNAEs e situação cadastral de CNPJ em tempo real via API REST.
                             </p>
@@ -1045,11 +1189,11 @@
                             <div class="project-links">
                                 <a href="https://mmaffi.github.io/CNPJFinder/" target="_blank" rel="noopener noreferrer"
                                     class="project-btn project-btn-primary">
-                                    <i class="fas fa-external-link-alt" aria-hidden="true"></i> Ver Demo
+                                    <i class="fas fa-external-link-alt" aria-hidden="true"></i> <span data-i18n="proj.btnDemo">Ver Demo</span>
                                 </a>
                                 <a href="https://github.com/MMaffi/CNPJFinder" target="_blank" rel="noopener noreferrer"
                                     class="project-btn project-btn-secondary">
-                                    <i class="fab fa-github" aria-hidden="true"></i> Código
+                                    <i class="fab fa-github" aria-hidden="true"></i> <span data-i18n="proj.btnCode">Código</span>
                                 </a>
                             </div>
                         </div>
@@ -1060,10 +1204,10 @@
                         <div class="project-media">
                             <div class="project-badges">
                                 <span class="badge-pill badge-category">
-                                    <i class="fas fa-globe" aria-hidden="true"></i> Aplicação Web
+                                    <i class="fas fa-globe" aria-hidden="true"></i> <span data-i18n="proj.badgeWeb">Aplicação Web</span>
                                 </span>
                                 <span class="badge-pill badge-live">
-                                    <i class="fas fa-bolt" aria-hidden="true"></i> Online
+                                    <i class="fas fa-bolt" aria-hidden="true"></i> <span data-i18n="proj.badgeLive">Online</span>
                                 </span>
                             </div>
                             <img src="./images/projeto_cfopfinder.webp" alt="CFOP Finder" width="1000" height="1500"
@@ -1071,7 +1215,7 @@
                         </div>
                         <div class="project-body">
                             <h3 class="project-title">CFOP Finder</h3>
-                            <p class="project-desc">
+                            <p class="project-desc" data-i18n="proj.cfopDesc">
                                 Ferramenta intuitiva e veloz para consultas tributárias de CFOP (Código Fiscal de
                                 Operações e Prestações) com filtragem instantânea em JSON estruturado.
                             </p>
@@ -1084,11 +1228,11 @@
                             <div class="project-links">
                                 <a href="https://mmaffi.github.io/CFOPFinder" target="_blank" rel="noopener noreferrer"
                                     class="project-btn project-btn-primary">
-                                    <i class="fas fa-external-link-alt" aria-hidden="true"></i> Ver Demo
+                                    <i class="fas fa-external-link-alt" aria-hidden="true"></i> <span data-i18n="proj.btnDemo">Ver Demo</span>
                                 </a>
                                 <a href="https://github.com/MMaffi/CFOPFinder" target="_blank" rel="noopener noreferrer"
                                     class="project-btn project-btn-secondary">
-                                    <i class="fab fa-github" aria-hidden="true"></i> Código
+                                    <i class="fab fa-github" aria-hidden="true"></i> <span data-i18n="proj.btnCode">Código</span>
                                 </a>
                             </div>
                         </div>
@@ -1099,10 +1243,10 @@
                         <div class="project-media">
                             <div class="project-badges">
                                 <span class="badge-pill badge-category">
-                                    <i class="fas fa-globe" aria-hidden="true"></i> Aplicação Web
+                                    <i class="fas fa-globe" aria-hidden="true"></i> <span data-i18n="proj.badgeWeb">Aplicação Web</span>
                                 </span>
                                 <span class="badge-pill badge-live">
-                                    <i class="fas fa-bolt" aria-hidden="true"></i> Online
+                                    <i class="fas fa-bolt" aria-hidden="true"></i> <span data-i18n="proj.badgeLive">Online</span>
                                 </span>
                             </div>
                             <img src="./images/projeto_ncmfinder.webp" alt="NCM Finder" width="1000" height="666"
@@ -1110,7 +1254,7 @@
                         </div>
                         <div class="project-body">
                             <h3 class="project-title">NCM Finder</h3>
-                            <p class="project-desc">
+                            <p class="project-desc" data-i18n="proj.ncmDesc">
                                 Sistema otimizado para busca e localização rápida de códigos NCM (Nomenclatura Comum do
                                 Mercosul) voltado para rotinas fiscais e ERP.
                             </p>
@@ -1123,11 +1267,11 @@
                             <div class="project-links">
                                 <a href="https://mmaffi.github.io/NCMFinder" target="_blank" rel="noopener noreferrer"
                                     class="project-btn project-btn-primary">
-                                    <i class="fas fa-external-link-alt" aria-hidden="true"></i> Ver Demo
+                                    <i class="fas fa-external-link-alt" aria-hidden="true"></i> <span data-i18n="proj.btnDemo">Ver Demo</span>
                                 </a>
                                 <a href="https://github.com/MMaffi/NCMFinder" target="_blank" rel="noopener noreferrer"
                                     class="project-btn project-btn-secondary">
-                                    <i class="fab fa-github" aria-hidden="true"></i> Código
+                                    <i class="fab fa-github" aria-hidden="true"></i> <span data-i18n="proj.btnCode">Código</span>
                                 </a>
                             </div>
                         </div>
@@ -1138,10 +1282,10 @@
                         <div class="project-media">
                             <div class="project-badges">
                                 <span class="badge-pill badge-category">
-                                    <i class="fas fa-globe" aria-hidden="true"></i> Aplicação Web
+                                    <i class="fas fa-globe" aria-hidden="true"></i> <span data-i18n="proj.badgeWeb">Aplicação Web</span>
                                 </span>
                                 <span class="badge-pill badge-live">
-                                    <i class="fas fa-bolt" aria-hidden="true"></i> Online
+                                    <i class="fas fa-bolt" aria-hidden="true"></i> <span data-i18n="proj.badgeLive">Online</span>
                                 </span>
                             </div>
                             <img src="./images/projeto_cstfinder.webp" alt="CST Finder" width="1000" height="666"
@@ -1149,7 +1293,7 @@
                         </div>
                         <div class="project-body">
                             <h3 class="project-title">CST Finder</h3>
-                            <p class="project-desc">
+                            <p class="project-desc" data-i18n="proj.cstDesc">
                                 Aplicação leve voltada para consultas ágeis de CST (Código de Situação Tributária) com
                                 pesquisa dinâmica por código ou descrição.
                             </p>
@@ -1162,11 +1306,11 @@
                             <div class="project-links">
                                 <a href="https://mmaffi.github.io/CSTFinder" target="_blank" rel="noopener noreferrer"
                                     class="project-btn project-btn-primary">
-                                    <i class="fas fa-external-link-alt" aria-hidden="true"></i> Ver Demo
+                                    <i class="fas fa-external-link-alt" aria-hidden="true"></i> <span data-i18n="proj.btnDemo">Ver Demo</span>
                                 </a>
                                 <a href="https://github.com/MMaffi/CSTFinder" target="_blank" rel="noopener noreferrer"
                                     class="project-btn project-btn-secondary">
-                                    <i class="fab fa-github" aria-hidden="true"></i> Código
+                                    <i class="fab fa-github" aria-hidden="true"></i> <span data-i18n="proj.btnCode">Código</span>
                                 </a>
                             </div>
                         </div>
@@ -1177,10 +1321,10 @@
                         <div class="project-media">
                             <div class="project-badges">
                                 <span class="badge-pill badge-category">
-                                    <i class="fas fa-globe" aria-hidden="true"></i> Aplicação Web
+                                    <i class="fas fa-globe" aria-hidden="true"></i> <span data-i18n="proj.badgeWeb">Aplicação Web</span>
                                 </span>
                                 <span class="badge-pill badge-live">
-                                    <i class="fas fa-bolt" aria-hidden="true"></i> Online
+                                    <i class="fas fa-bolt" aria-hidden="true"></i> <span data-i18n="proj.badgeLive">Online</span>
                                 </span>
                             </div>
                             <img src="./images/projeto_musicgallery.webp" alt="Music Gallery" width="1000" height="1500"
@@ -1188,7 +1332,7 @@
                         </div>
                         <div class="project-body">
                             <h3 class="project-title">Music Gallery</h3>
-                            <p class="project-desc">
+                            <p class="project-desc" data-i18n="proj.musicDesc">
                                 Web App full-stack interativo de covers musicais categorizados, integrado à YouTube API
                                 com persistência em banco de dados relacional PostgreSQL.
                             </p>
@@ -1201,11 +1345,11 @@
                             <div class="project-links">
                                 <a href="https://musicgallery.vercel.app" target="_blank" rel="noopener noreferrer"
                                     class="project-btn project-btn-primary">
-                                    <i class="fas fa-external-link-alt" aria-hidden="true"></i> Ver Demo
+                                    <i class="fas fa-external-link-alt" aria-hidden="true"></i> <span data-i18n="proj.btnDemo">Ver Demo</span>
                                 </a>
                                 <button type="button" class="project-btn project-btn-secondary"
                                     data-project-modal="musicgallery">
-                                    <i class="fas fa-sitemap" aria-hidden="true"></i> Detalhes Técnicos
+                                    <i class="fas fa-sitemap" aria-hidden="true"></i> <span data-i18n="proj.btnDetails">Detalhes Técnicos</span>
                                 </button>
                             </div>
                         </div>
@@ -1216,7 +1360,7 @@
                         <div class="project-media">
                             <div class="project-badges">
                                 <span class="badge-pill badge-category">
-                                    <i class="fas fa-desktop" aria-hidden="true"></i> Aplicação Desktop
+                                    <i class="fas fa-desktop" aria-hidden="true"></i> <span data-i18n="proj.badgeDesktop">Aplicação Desktop</span>
                                 </span>
                             </div>
                             <img src="./images/projeto_gerenciadorfirebird.webp" alt="Gerenciador Firebird" width="1000"
@@ -1224,7 +1368,7 @@
                         </div>
                         <div class="project-body">
                             <h3 class="project-title">Gerenciador Firebird</h3>
-                            <p class="project-desc">
+                            <p class="project-desc" data-i18n="proj.firebirdDesc">
                                 Software desktop em Python com interface gráfica para gerenciamento, backup/restore
                                 automatizado (gbak) e verificação de integridade (gfix) em bancos Firebird SQL.
                             </p>
@@ -1237,15 +1381,15 @@
                             <div class="project-links">
                                 <a href="https://github.com/MMaffi/gerenciador_firebird/releases/latest/download/GerenciadorFirebird_Installer.exe"
                                     target="_blank" rel="noopener noreferrer" class="project-btn project-btn-primary">
-                                    <i class="fas fa-download" aria-hidden="true"></i> Instalador .exe
+                                    <i class="fas fa-download" aria-hidden="true"></i> <span data-i18n="proj.btnInstaller">Instalador .exe</span>
                                 </a>
                                 <button type="button" class="project-btn project-btn-secondary"
                                     data-project-modal="firebird">
-                                    <i class="fas fa-sitemap" aria-hidden="true"></i> Detalhes
+                                    <i class="fas fa-sitemap" aria-hidden="true"></i> <span data-i18n="proj.btnDetailsShort">Detalhes</span>
                                 </button>
                                 <a href="https://github.com/MMaffi/gerenciador_firebird" target="_blank"
                                     rel="noopener noreferrer" class="project-btn project-btn-secondary">
-                                    <i class="fab fa-github" aria-hidden="true"></i> Código
+                                    <i class="fab fa-github" aria-hidden="true"></i> <span data-i18n="proj.btnCode">Código</span>
                                 </a>
                             </div>
                         </div>
@@ -1256,7 +1400,7 @@
                         <div class="project-media">
                             <div class="project-badges">
                                 <span class="badge-pill badge-category">
-                                    <i class="fas fa-desktop" aria-hidden="true"></i> Aplicação Desktop
+                                    <i class="fas fa-desktop" aria-hidden="true"></i> <span data-i18n="proj.badgeDesktop">Aplicação Desktop</span>
                                 </span>
                             </div>
                             <img src="./images/projeto_taskreminder.webp" alt="Task Reminder" width="1000" height="670"
@@ -1264,7 +1408,7 @@
                         </div>
                         <div class="project-body">
                             <h3 class="project-title">Task Reminder</h3>
-                            <p class="project-desc">
+                            <p class="project-desc" data-i18n="proj.taskDesc">
                                 Software desktop para Windows com persistência local em SQLite e interface Tkinter para
                                 organização de tarefas, alertas locais e produtividade diária.
                             </p>
@@ -1277,11 +1421,11 @@
                             <div class="project-links">
                                 <a href="https://github.com/MMaffi/task_reminder/releases/latest/download/TaskReminder_Installer.exe"
                                     target="_blank" rel="noopener noreferrer" class="project-btn project-btn-primary">
-                                    <i class="fas fa-download" aria-hidden="true"></i> Instalador .exe
+                                    <i class="fas fa-download" aria-hidden="true"></i> <span data-i18n="proj.btnInstaller">Instalador .exe</span>
                                 </a>
                                 <a href="https://github.com/MMaffi/task_reminder" target="_blank"
                                     rel="noopener noreferrer" class="project-btn project-btn-secondary">
-                                    <i class="fab fa-github" aria-hidden="true"></i> Código
+                                    <i class="fab fa-github" aria-hidden="true"></i> <span data-i18n="proj.btnCode">Código</span>
                                 </a>
                             </div>
                         </div>
@@ -1292,7 +1436,7 @@
                         <div class="project-media">
                             <div class="project-badges">
                                 <span class="badge-pill badge-category">
-                                    <i class="fas fa-terminal" aria-hidden="true"></i> Script &amp; Automação
+                                    <i class="fas fa-terminal" aria-hidden="true"></i> <span data-i18n="proj.badgeScript">Script &amp; Automação</span>
                                 </span>
                             </div>
                             <img src="./images/projeto_chocoinstall.webp" alt="Choco Dev Install" width="1000"
@@ -1300,7 +1444,7 @@
                         </div>
                         <div class="project-body">
                             <h3 class="project-title">Choco Dev Install</h3>
-                            <p class="project-desc">
+                            <p class="project-desc" data-i18n="proj.chocoDesc">
                                 Script automatizado para provisionamento completo de ambientes de desenvolvimento no
                                 Windows via Chocolatey, reduzindo setup manual de horas para minutos.
                             </p>
@@ -1313,26 +1457,21 @@
                             <div class="project-links">
                                 <a href="https://github.com/MMaffi/choco-install-development-script" target="_blank"
                                     rel="noopener noreferrer" class="project-btn project-btn-primary">
-                                    <i class="fab fa-github" aria-hidden="true"></i> Acessar Repositório
+                                    <i class="fab fa-github" aria-hidden="true"></i> <span data-i18n="proj.btnRepo">Acessar Repositório</span>
                                 </a>
                             </div>
                         </div>
                     </article>
 
-                    <!-- ========================================================
-                         OFFLINE / TECHNICAL ARCHIVE PROJECTS (No Live Demo)
-                         Positioned after all active/downloadable projects
-                         ======================================================== -->
-
-                    <!-- 11. LEMBREI (Web & PWA — Technical Description Only, NO Ver Demo) -->
+                    <!-- 11. LEMBREI (Web & PWA — Technical Description Only) -->
                     <article class="project-card project-card--offline reveal" data-category="web" data-status="offline">
                         <div class="project-media">
                             <div class="project-badges">
                                 <span class="badge-pill badge-category">
-                                    <i class="fas fa-globe" aria-hidden="true"></i> Aplicação Web &amp; PWA
+                                    <i class="fas fa-globe" aria-hidden="true"></i> <span data-i18n="proj.badgeWebPwa">Aplicação Web &amp; PWA</span>
                                 </span>
                                 <span class="badge-pill badge-offline">
-                                    <i class="fas fa-archive" aria-hidden="true"></i> Case Técnico • Offline
+                                    <i class="fas fa-archive" aria-hidden="true"></i> <span data-i18n="proj.badgeOffline">Case Técnico • Offline</span>
                                 </span>
                             </div>
                             <img src="./images/projeto_lembrei.webp" alt="Lembrei — Arquitetura Web & PWA" width="1000"
@@ -1340,7 +1479,7 @@
                         </div>
                         <div class="project-body">
                             <h3 class="project-title">Lembrei</h3>
-                            <p class="project-desc">
+                            <p class="project-desc" data-i18n-html="proj.lembreiDesc">
                                 Arquitetura PWA full-stack em <strong>Next.js &amp; TypeScript</strong> para lembretes e
                                 rotinas, estruturada com <strong>Service Workers</strong>, assinatura criptografada via
                                 <strong>Web Push API (VAPID)</strong> para disparos automáticos em background e
@@ -1348,7 +1487,7 @@
                             </p>
                             <div class="project-offline-note">
                                 <i class="fas fa-info-circle" aria-hidden="true"></i>
-                                <span>Ambiente offline — disponível apenas como documentação técnica.</span>
+                                <span data-i18n="proj.offlineNote">Ambiente offline — disponível apenas como documentação técnica.</span>
                             </div>
                             <div class="project-tech">
                                 <span class="tech-tag">Next.js</span>
@@ -1361,21 +1500,21 @@
                             <div class="project-links">
                                 <button type="button" class="project-btn project-btn-secondary"
                                     data-project-modal="lembrei">
-                                    <i class="fas fa-sitemap" aria-hidden="true"></i> Especificações Técnicas
+                                    <i class="fas fa-sitemap" aria-hidden="true"></i> <span data-i18n="proj.btnSpecs">Especificações Técnicas</span>
                                 </button>
                             </div>
                         </div>
                     </article>
 
-                    <!-- 12. MEU BAR (Web — Technical Description Only, NO Ver Demo) -->
+                    <!-- 12. MEU BAR (Web — Technical Description Only) -->
                     <article class="project-card project-card--offline reveal" data-category="web" data-status="offline">
                         <div class="project-media">
                             <div class="project-badges">
                                 <span class="badge-pill badge-category">
-                                    <i class="fas fa-globe" aria-hidden="true"></i> Aplicação Web Full-Stack
+                                    <i class="fas fa-globe" aria-hidden="true"></i> <span data-i18n="proj.badgeFullstack">Aplicação Web Full-Stack</span>
                                 </span>
                                 <span class="badge-pill badge-offline">
-                                    <i class="fas fa-archive" aria-hidden="true"></i> Case Técnico • Offline
+                                    <i class="fas fa-archive" aria-hidden="true"></i> <span data-i18n="proj.badgeOffline">Case Técnico • Offline</span>
                                 </span>
                             </div>
                             <img src="./images/projeto_meubar.webp" alt="Meu Bar — Arquitetura Web Full-Stack"
@@ -1383,7 +1522,7 @@
                         </div>
                         <div class="project-body">
                             <h3 class="project-title">Meu Bar</h3>
-                            <p class="project-desc">
+                            <p class="project-desc" data-i18n-html="proj.meubarDesc">
                                 Catálogo digital em <strong>Next.js, TypeScript e TailwindCSS</strong> com modelagem de
                                 perfis sensoriais e notas de degustação, busca multicritério instantânea via
                                 <strong>API REST</strong> e motor de estado interativo para comparativo lado a lado
@@ -1391,7 +1530,7 @@
                             </p>
                             <div class="project-offline-note">
                                 <i class="fas fa-info-circle" aria-hidden="true"></i>
-                                <span>Ambiente offline — disponível apenas como documentação técnica.</span>
+                                <span data-i18n="proj.offlineNote">Ambiente offline — disponível apenas como documentação técnica.</span>
                             </div>
                             <div class="project-tech">
                                 <span class="tech-tag">Next.js</span>
@@ -1403,7 +1542,7 @@
                             <div class="project-links">
                                 <button type="button" class="project-btn project-btn-secondary"
                                     data-project-modal="meubar">
-                                    <i class="fas fa-sitemap" aria-hidden="true"></i> Especificações Técnicas
+                                    <i class="fas fa-sitemap" aria-hidden="true"></i> <span data-i18n="proj.btnSpecs">Especificações Técnicas</span>
                                 </button>
                             </div>
                         </div>
@@ -1413,11 +1552,88 @@
                 <!-- Empty State -->
                 <div id="projects-empty-state" class="projects-empty" role="status" aria-live="polite">
                     <i class="fas fa-search" aria-hidden="true"></i>
-                    <h4>Nenhum projeto encontrado para esse filtro</h4>
-                    <p>Tente buscar por outra tecnologia (ex: Next.js, React, Python, SQL) ou limpar os filtros ativos.</p>
+                    <h4 data-i18n="proj.emptyTitle">Nenhum projeto encontrado para esse filtro</h4>
+                    <p data-i18n="proj.emptyDesc">Tente buscar por outra tecnologia (ex: Next.js, React, Python, SQL) ou limpar os filtros ativos.</p>
                     <button type="button" id="reset-project-filters" class="btn btn-primary btn-sm">
-                        <i class="fas fa-undo" aria-hidden="true"></i> Mostrar Todos os Projetos
+                        <i class="fas fa-undo" aria-hidden="true"></i> <span data-i18n="proj.emptyBtn">Mostrar Todos os Projetos</span>
                     </button>
+                </div>
+
+                <!-- GitHub Activity & Open Source Engineering Card (Static + Cached API) -->
+                <div class="github-card reveal">
+                    <div class="github-card-main">
+                        <div class="github-head">
+                            <div class="github-icon" aria-hidden="true">
+                                <i class="fab fa-github"></i>
+                            </div>
+                            <div>
+                                <span class="github-kicker" data-i18n="gh.kicker">Open Source &amp; Código Público</span>
+                                <div class="github-title-row">
+                                    <h3 data-i18n="gh.title">Atividade no GitHub</h3>
+                                    <span class="github-handle">@MMaffi</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="github-desc" data-i18n="gh.desc">
+                            Repositórios públicos focados em aplicações web modernas, ferramentas fiscais, utilitários
+                            desktop em Python e automações de ambiente — enquanto os sistemas corporativos da FX
+                            Sistemas residem em repositórios privados.
+                        </p>
+
+                        <div class="github-langs">
+                            <span class="github-langs-label" data-i18n="gh.langsTitle">Distribuição técnica no ecossistema de projetos</span>
+                            <div class="github-lang-bar" aria-hidden="true">
+                                <span style="width: 46%; background: #38bdf8;"></span>
+                                <span style="width: 24%; background: #fbbf24;"></span>
+                                <span style="width: 18%; background: #34d399;"></span>
+                                <span style="width: 12%; background: #818cf8;"></span>
+                            </div>
+                            <div class="github-lang-legend">
+                                <span><i class="legend-dot" style="background: #38bdf8;"></i> TypeScript <strong>46%</strong></span>
+                                <span><i class="legend-dot" style="background: #fbbf24;"></i> JavaScript <strong>24%</strong></span>
+                                <span><i class="legend-dot" style="background: #34d399;"></i> Python <strong>18%</strong></span>
+                                <span><i class="legend-dot" style="background: #818cf8;"></i> SQL / CSS / Shell <strong>12%</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="github-card-side">
+                        <div class="github-stats-row">
+                            <div class="github-stat">
+                                <strong id="gh-repos-count">20+</strong>
+                                <span data-i18n="gh.statReposLabel">Repositórios Públicos</span>
+                            </div>
+                            <div class="github-stat">
+                                <strong data-i18n="gh.statStackVal">TS • JS • PY</strong>
+                                <span data-i18n="gh.statStackLabel">Linguagens Principais</span>
+                            </div>
+                            <div class="github-stat">
+                                <strong data-i18n="gh.statFocusVal">Clean Code</strong>
+                                <span data-i18n="gh.statFocusLabel">Arquitetura &amp; Testes</span>
+                            </div>
+                        </div>
+
+                        <!-- Clean Decorative Contribution Activity Pulse -->
+                        <div class="github-pulse-grid" aria-hidden="true">
+                            <span class="gp l1"></span><span class="gp l2"></span><span class="gp l3"></span><span class="gp l2"></span><span class="gp l4"></span><span class="gp l3"></span><span class="gp l2"></span><span class="gp l1"></span><span class="gp l3"></span><span class="gp l4"></span><span class="gp l3"></span><span class="gp l2"></span>
+                            <span class="gp l2"></span><span class="gp l3"></span><span class="gp l4"></span><span class="gp l3"></span><span class="gp l2"></span><span class="gp l4"></span><span class="gp l3"></span><span class="gp l2"></span><span class="gp l4"></span><span class="gp l3"></span><span class="gp l4"></span><span class="gp l3"></span>
+                            <span class="gp l1"></span><span class="gp l2"></span><span class="gp l3"></span><span class="gp l4"></span><span class="gp l3"></span><span class="gp l2"></span><span class="gp l4"></span><span class="gp l3"></span><span class="gp l2"></span><span class="gp l4"></span><span class="gp l3"></span><span class="gp l4"></span>
+                        </div>
+
+                        <div class="github-actions">
+                            <a href="https://github.com/MMaffi" target="_blank" rel="noopener noreferrer"
+                                class="btn btn-primary btn-sm">
+                                <i class="fab fa-github" aria-hidden="true"></i>
+                                <span data-i18n="gh.btnProfile">Ver Perfil &amp; Contribuições</span>
+                            </a>
+                            <a href="https://github.com/MMaffi?tab=repositories" target="_blank"
+                                rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                                <i class="fas fa-code-branch" aria-hidden="true"></i>
+                                <span data-i18n="gh.btnRepos">Explorar Repositórios</span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1429,9 +1645,9 @@
             <div class="container">
                 <div class="studio-panel reveal">
                     <div class="section-header">
-                        <span class="section-eyebrow">04 // Serviços &amp; Processo</span>
-                        <h2>Presença Digital <span class="text-gradient">Profissional &amp; de Alto Impacto</span></h2>
-                        <p class="section-subtitle">
+                        <span class="section-eyebrow" data-i18n="cta.eyebrow">04 // Serviços &amp; Processo</span>
+                        <h2 data-i18n-html="cta.title">Presença Digital <span class="text-gradient">Profissional &amp; de Alto Impacto</span></h2>
+                        <p class="section-subtitle" data-i18n="cta.subtitle">
                             Desenvolvimento sob medida de sistemas web, plataformas SaaS e sites otimizados com foco em
                             performance, segurança, experiência do usuário e resultados mensuráveis.
                         </p>
@@ -1440,80 +1656,80 @@
                     <div class="benefits-grid">
                         <div class="benefit-card">
                             <div class="benefit-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></div>
-                            <h3>Autoridade &amp; Conversão</h3>
-                            <p>Uma plataforma moderna eleva a credibilidade da sua marca e transforma visitantes em
+                            <h3 data-i18n="cta.b1Title">Autoridade &amp; Conversão</h3>
+                            <p data-i18n="cta.b1Desc">Uma plataforma moderna eleva a credibilidade da sua marca e transforma visitantes em
                                 clientes e oportunidades 24 horas por dia.</p>
                         </div>
                         <div class="benefit-card">
                             <div class="benefit-icon"><i class="fas fa-mobile-alt" aria-hidden="true"></i></div>
-                            <h3>100% Responsivo &amp; PWA</h3>
-                            <p>Interfaces fluidas adaptadas a desktops, tablets e smartphones, com suporte opcional a
+                            <h3 data-i18n="cta.b2Title">100% Responsivo &amp; PWA</h3>
+                            <p data-i18n="cta.b2Desc">Interfaces fluidas adaptadas a desktops, tablets e smartphones, com suporte opcional a
                                 instalação como aplicativo nativo.</p>
                         </div>
                         <div class="benefit-card">
                             <div class="benefit-icon"><i class="fas fa-bolt" aria-hidden="true"></i></div>
-                            <h3>Performance &amp; SEO Técnico</h3>
-                            <p>Código limpo, dados estruturados (Schema.org) e Core Web Vitals otimizados para
+                            <h3 data-i18n="cta.b3Title">Performance &amp; SEO Técnico</h3>
+                            <p data-i18n="cta.b3Desc">Código limpo, dados estruturados (Schema.org) e Core Web Vitals otimizados para
                                 carregamento instantâneo e indexação no Google.</p>
                         </div>
                     </div>
 
-                    <h3 class="studio-subhead">Soluções Sob Medida para Seu Negócio</h3>
+                    <h3 class="studio-subhead" data-i18n="cta.solHead">Soluções Sob Medida para Seu Negócio</h3>
                     <div class="solutions-grid">
-                        <div class="solution-item"><i class="fas fa-layer-group" aria-hidden="true"></i><span>Sistemas Web &amp; SaaS</span></div>
-                        <div class="solution-item"><i class="fas fa-building" aria-hidden="true"></i><span>Sites Institucionais</span></div>
-                        <div class="solution-item"><i class="fas fa-bullhorn" aria-hidden="true"></i><span>Landing Pages</span></div>
-                        <div class="solution-item"><i class="fas fa-user-tie" aria-hidden="true"></i><span>Portfólios Profissionais</span></div>
-                        <div class="solution-item"><i class="fas fa-network-wired" aria-hidden="true"></i><span>Dashboards &amp; Painéis</span></div>
-                        <div class="solution-item"><i class="fas fa-desktop" aria-hidden="true"></i><span>Utilitários Desktop</span></div>
-                        <div class="solution-item"><i class="fas fa-shopping-bag" aria-hidden="true"></i><span>Catálogos &amp; Vendas</span></div>
-                        <div class="solution-item"><i class="fas fa-rocket" aria-hidden="true"></i><span>Hotsites &amp; PWAs</span></div>
+                        <div class="solution-item"><i class="fas fa-layer-group" aria-hidden="true"></i><span data-i18n="cta.sol1">Sistemas Web &amp; SaaS</span></div>
+                        <div class="solution-item"><i class="fas fa-building" aria-hidden="true"></i><span data-i18n="cta.sol2">Sites Institucionais</span></div>
+                        <div class="solution-item"><i class="fas fa-bullhorn" aria-hidden="true"></i><span data-i18n="cta.sol3">Landing Pages</span></div>
+                        <div class="solution-item"><i class="fas fa-user-tie" aria-hidden="true"></i><span data-i18n="cta.sol4">Portfólios Profissionais</span></div>
+                        <div class="solution-item"><i class="fas fa-network-wired" aria-hidden="true"></i><span data-i18n="cta.sol5">Dashboards &amp; Painéis</span></div>
+                        <div class="solution-item"><i class="fas fa-desktop" aria-hidden="true"></i><span data-i18n="cta.sol6">Utilitários Desktop</span></div>
+                        <div class="solution-item"><i class="fas fa-shopping-bag" aria-hidden="true"></i><span data-i18n="cta.sol7">Catálogos &amp; Vendas</span></div>
+                        <div class="solution-item"><i class="fas fa-rocket" aria-hidden="true"></i><span data-i18n="cta.sol8">Hotsites &amp; PWAs</span></div>
                     </div>
 
                     <div class="process-box">
-                        <h3 class="studio-subhead">Como Funciona o Processo</h3>
+                        <h3 class="studio-subhead" data-i18n="cta.procHead">Como Funciona o Processo</h3>
                         <div class="process-steps">
                             <div class="process-step">
                                 <span class="step-badge">01</span>
-                                <h4>Alinhamento</h4>
-                                <p>Compreensão detalhada das necessidades, regras de negócio e público-alvo.</p>
+                                <h4 data-i18n="cta.s1Title">Alinhamento</h4>
+                                <p data-i18n="cta.s1Desc">Compreensão detalhada das necessidades, regras de negócio e público-alvo.</p>
                             </div>
                             <div class="process-step">
                                 <span class="step-badge">02</span>
-                                <h4>Arquitetura &amp; UI</h4>
-                                <p>Definição da estrutura visual, modelagem de dados e cronograma de entregas.</p>
+                                <h4 data-i18n="cta.s2Title">Arquitetura &amp; UI</h4>
+                                <p data-i18n="cta.s2Desc">Definição da estrutura visual, modelagem de dados e cronograma de entregas.</p>
                             </div>
                             <div class="process-step">
                                 <span class="step-badge">03</span>
-                                <h4>Desenvolvimento</h4>
-                                <p>Construção moderna do código, validação de segurança e testes contínuos.</p>
+                                <h4 data-i18n="cta.s3Title">Desenvolvimento</h4>
+                                <p data-i18n="cta.s3Desc">Construção moderna do código, validação de segurança e testes contínuos.</p>
                             </div>
                             <div class="process-step">
                                 <span class="step-badge">04</span>
-                                <h4>Deploy &amp; Suporte</h4>
-                                <p>Publicação em produção com domínio, SSL e acompanhamento pós-entrega.</p>
+                                <h4 data-i18n="cta.s4Title">Deploy &amp; Suporte</h4>
+                                <p data-i18n="cta.s4Desc">Publicação em produção com domínio, SSL e acompanhamento pós-entrega.</p>
                             </div>
                         </div>
                     </div>
 
                     <div class="studio-cta-footer">
-                        <h3>Pronto para Tirar seu Projeto do Papel?</h3>
-                        <p>
+                        <h3 data-i18n="cta.footTitle">Pronto para Tirar seu Projeto do Papel?</h3>
+                        <p data-i18n-html="cta.footDesc">
                             Vamos construir uma solução digital que une estética refinada, estabilidade, segurança e
                             performance real — com deploy otimizado em <strong>Vercel, Netlify ou GitHub Pages</strong>.
                         </p>
                         <div class="studio-cta-actions">
                             <a href="mailto:mm.maffi@outlook.com?subject=Quero%20um%20or%C3%A7amento%20de%20projeto&body=Ol%C3%A1%20Mateus%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto."
                                 class="btn btn-primary">
-                                <i class="fas fa-paper-plane" aria-hidden="true"></i> Solicitar Orçamento por E-mail
+                                <i class="fas fa-paper-plane" aria-hidden="true"></i> <span data-i18n="cta.btnEmail">Solicitar Orçamento por E-mail</span>
                             </a>
                             <a href="#contact" class="btn btn-secondary">
-                                <i class="fas fa-envelope-open-text" aria-hidden="true"></i> Usar Formulário Abaixo
+                                <i class="fas fa-envelope-open-text" aria-hidden="true"></i> <span data-i18n="cta.btnForm">Usar Formulário Abaixo</span>
                             </a>
                         </div>
                         <span class="guarantee-pill">
                             <i class="fas fa-shield-alt" aria-hidden="true"></i>
-                            Compromisso com código limpo, transparência e máxima qualidade técnica
+                            <span data-i18n="cta.guarantee">Compromisso com código limpo, transparência e máxima qualidade técnica</span>
                         </span>
                     </div>
                 </div>
@@ -1526,9 +1742,9 @@
         <section id="services" class="services">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-eyebrow">05 // Domínio Técnico</span>
-                    <h2>Minhas Especialidades</h2>
-                    <p class="section-subtitle">
+                    <span class="section-eyebrow" data-i18n="spec.eyebrow">05 // Domínio Técnico</span>
+                    <h2 data-i18n="spec.title">Minhas Especialidades</h2>
+                    <p class="section-subtitle" data-i18n="spec.subtitle">
                         Atuação ponta a ponta no ciclo de vida de software, da interface interativa à modelagem
                         multi-tenant e segurança corporativa dos dados.
                     </p>
@@ -1538,56 +1754,56 @@
                     <div class="service-card reveal">
                         <div class="service-head">
                             <div class="service-icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></div>
-                            <h3>Engenharia Web &amp; SaaS Multi-Tenant</h3>
+                            <h3 data-i18n="spec.c1Title">Engenharia Web &amp; SaaS Multi-Tenant</h3>
                         </div>
-                        <p>Desenvolvimento de plataformas SaaS B2B/B2C, portais white-label, PWAs instaláveis e
+                        <p data-i18n="spec.c1Desc">Desenvolvimento de plataformas SaaS B2B/B2C, portais white-label, PWAs instaláveis e
                             interfaces responsivas de alta performance.</p>
                         <ul class="service-list">
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Next.js 16 (App Router) &amp; React 19</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> TypeScript Strict, TailwindCSS &amp; Monorepo</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> PWA, Service Workers &amp; Mobile-First UX</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="spec.c1L1">Next.js 16 (App Router) &amp; React 19</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="spec.c1L2">TypeScript Strict, TailwindCSS &amp; Monorepo</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="spec.c1L3">PWA, Service Workers &amp; Mobile-First UX</span></li>
                         </ul>
                     </div>
 
                     <div class="service-card reveal delay-1">
                         <div class="service-head">
                             <div class="service-icon"><i class="fas fa-server" aria-hidden="true"></i></div>
-                            <h3>Back-end, Dados &amp; Segurança</h3>
+                            <h3 data-i18n="spec.c2Title">Back-end, Dados &amp; Segurança</h3>
                         </div>
-                        <p>Arquitetura Database-per-Tenant, regras financeiras e fiscais críticas, armazenamento em nuvem
+                        <p data-i18n="spec.c2Desc">Arquitetura Database-per-Tenant, regras financeiras e fiscais críticas, armazenamento em nuvem
                             e segurança orientada a compliance.</p>
                         <ul class="service-list">
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Node.js, Server Actions, Prisma ORM &amp; Sequelize</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> MySQL, PostgreSQL, Firebird &amp; Cloudflare R2 / S3</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> RBAC, 2FA, JWT HttpOnly, Zod, LGPD &amp; Auditoria</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="spec.c2L1">Node.js, Server Actions, Prisma ORM &amp; Sequelize</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="spec.c2L2">MySQL, PostgreSQL, Firebird &amp; Cloudflare R2 / S3</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="spec.c2L3">RBAC, 2FA, JWT HttpOnly, Zod, LGPD &amp; Auditoria</span></li>
                         </ul>
                     </div>
 
                     <div class="service-card reveal delay-2">
                         <div class="service-head">
                             <div class="service-icon"><i class="fas fa-desktop" aria-hidden="true"></i></div>
-                            <h3>Sistemas Desktop &amp; GUI</h3>
+                            <h3 data-i18n="spec.c3Title">Sistemas Desktop &amp; GUI</h3>
                         </div>
-                        <p>Criação de softwares desktop para Windows com interfaces gráficas intuitivas, administração de
+                        <p data-i18n="spec.c3Desc">Criação de softwares desktop para Windows com interfaces gráficas intuitivas, administração de
                             bancos locais e instaladores executáveis.</p>
                         <ul class="service-list">
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Python &amp; Interfaces Gráficas (Tkinter)</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Administração de Bancos &amp; Backups</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Empacotamento e Instaladores .exe</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="spec.c3L1">Python &amp; Interfaces Gráficas (Tkinter)</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="spec.c3L2">Administração de Bancos &amp; Backups</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="spec.c3L3">Empacotamento e Instaladores .exe</span></li>
                         </ul>
                     </div>
 
                     <div class="service-card reveal delay-3">
                         <div class="service-head">
                             <div class="service-icon"><i class="fas fa-tachometer-alt" aria-hidden="true"></i></div>
-                            <h3>Automações &amp; Performance</h3>
+                            <h3 data-i18n="spec.c4Title">Automações &amp; Performance</h3>
                         </div>
-                        <p>Scripts para automação de infraestrutura, auditoria técnica de segurança HTTP, otimização de
+                        <p data-i18n="spec.c4Desc">Scripts para automação de infraestrutura, auditoria técnica de segurança HTTP, otimização de
                             Core Web Vitals e SEO estruturado.</p>
                         <ul class="service-list">
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Scripts Python, Shell &amp; Windows CLI</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> SEO Técnico, JSON-LD &amp; Acessibilidade</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Testes Automatizados com Vitest</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="spec.c4L1">Scripts Python, Shell &amp; Windows CLI</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="spec.c4L2">SEO Técnico, JSON-LD &amp; Acessibilidade</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="spec.c4L3">Testes Automatizados com Vitest</span></li>
                         </ul>
                     </div>
                 </div>
@@ -1600,9 +1816,9 @@
         <section id="contact" class="contact">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-eyebrow">06 // Vamos Conversar</span>
-                    <h2>Contato</h2>
-                    <p class="section-subtitle">
+                    <span class="section-eyebrow" data-i18n="contact.eyebrow">06 // Vamos Conversar</span>
+                    <h2 data-i18n="contact.title">Contato</h2>
+                    <p class="section-subtitle" data-i18n="contact.subtitle">
                         Aberto a oportunidades como Desenvolvedor Full-Stack, entrevistas técnicas, projetos sob medida
                         e parcerias.
                     </p>
@@ -1610,8 +1826,8 @@
 
                 <div class="contact-grid">
                     <div class="contact-info reveal">
-                        <h3>Vamos Construir Algo <span class="text-gradient">Incrível?</span></h3>
-                        <p>
+                        <h3 data-i18n-html="contact.lead">Vamos Construir Algo <span class="text-gradient">Incrível?</span></h3>
+                        <p data-i18n-html="contact.intro">
                             Seja você um <strong>recrutador ou tech lead</strong> buscando um desenvolvedor comprometido
                             com qualidade de código ou um <strong>cliente</strong> precisando tirar um produto do papel,
                             escolha o canal de sua preferência:
@@ -1621,7 +1837,7 @@
                             <a href="mailto:mm.maffi@outlook.com" class="channel-card">
                                 <div class="channel-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
                                 <div>
-                                    <h4>E-mail Direto</h4>
+                                    <h4 data-i18n="contact.chEmail">E-mail Direto</h4>
                                     <p>mm.maffi@outlook.com</p>
                                 </div>
                             </a>
@@ -1629,7 +1845,7 @@
                                 class="channel-card">
                                 <div class="channel-icon"><i class="fab fa-linkedin-in" aria-hidden="true"></i></div>
                                 <div>
-                                    <h4>LinkedIn Profissional</h4>
+                                    <h4 data-i18n="contact.chLinkedin">LinkedIn Profissional</h4>
                                     <p>linkedin.com/in/mateus-maffi</p>
                                 </div>
                             </a>
@@ -1637,7 +1853,7 @@
                                 class="channel-card">
                                 <div class="channel-icon"><i class="fab fa-github" aria-hidden="true"></i></div>
                                 <div>
-                                    <h4>GitHub &amp; Repositórios</h4>
+                                    <h4 data-i18n="contact.chGithub">GitHub &amp; Repositórios</h4>
                                     <p>github.com/MMaffi</p>
                                 </div>
                             </a>
@@ -1647,7 +1863,7 @@
                             <span class="copy-email-value">mm.maffi@outlook.com</span>
                             <button type="button" id="copy-email-btn" class="btn btn-secondary btn-sm"
                                 aria-label="Copiar endereço de e-mail">
-                                <i class="fas fa-copy" aria-hidden="true"></i> Copiar E-mail
+                                <i class="fas fa-copy" aria-hidden="true"></i> <span data-i18n="contact.copyEmail">Copiar E-mail</span>
                             </button>
                         </div>
 
@@ -1674,53 +1890,57 @@
                     <div class="contact-form-card reveal delay-1">
                         <form id="contactForm" action="https://formsubmit.co/mm.maffi@outlook.com" method="POST"
                             autocomplete="off">
-                            <span class="subject-pills-label">Motivo rápido do contato</span>
+                            <span class="subject-pills-label" data-i18n="contact.pillsLabel">Motivo rápido do contato</span>
                             <div class="subject-pills">
                                 <button type="button" class="subject-pill"
                                     data-subject="Oportunidade / Recrutamento Tech"
-                                    data-placeholder="Olá Mateus! Vi seu portfólio e gostaria de conversar sobre uma oportunidade para Desenvolvedor Full-Stack...">
-                                    <i class="fas fa-briefcase" aria-hidden="true"></i> Recrutamento / Vaga
+                                    data-placeholder="Olá Mateus! Vi seu portfólio e gostaria de conversar sobre uma oportunidade para Desenvolvedor Full-Stack..."
+                                    data-i18n-subject="contact.pill1Sub" data-i18n-ph="contact.pill1Ph">
+                                    <i class="fas fa-briefcase" aria-hidden="true"></i> <span data-i18n="contact.pill1">Recrutamento / Vaga</span>
                                 </button>
                                 <button type="button" class="subject-pill"
                                     data-subject="Orçamento de Projeto / Desenvolvimento"
-                                    data-placeholder="Olá Mateus! Gostaria de solicitar um orçamento para desenvolver um sistema / site...">
-                                    <i class="fas fa-rocket" aria-hidden="true"></i> Orçamento de Projeto
+                                    data-placeholder="Olá Mateus! Gostaria de solicitar um orçamento para desenvolver um sistema / site..."
+                                    data-i18n-subject="contact.pill2Sub" data-i18n-ph="contact.pill2Ph">
+                                    <i class="fas fa-rocket" aria-hidden="true"></i> <span data-i18n="contact.pill2">Orçamento de Projeto</span>
                                 </button>
                                 <button type="button" class="subject-pill"
                                     data-subject="Parceria Técnica / Freelance"
-                                    data-placeholder="Olá Mateus! Gostaria de conversar sobre uma parceria técnica...">
-                                    <i class="fas fa-handshake" aria-hidden="true"></i> Parceria Técnica
+                                    data-placeholder="Olá Mateus! Gostaria de conversar sobre uma parceria técnica..."
+                                    data-i18n-subject="contact.pill3Sub" data-i18n-ph="contact.pill3Ph">
+                                    <i class="fas fa-handshake" aria-hidden="true"></i> <span data-i18n="contact.pill3">Parceria Técnica</span>
                                 </button>
                             </div>
 
                             <div class="form-grid-2">
                                 <div class="form-field">
-                                    <label for="name">Nome Completo</label>
+                                    <label for="name" data-i18n="contact.lblName">Nome Completo</label>
                                     <input type="text" id="name" name="name" class="form-input"
-                                        placeholder="Seu nome ou empresa" required>
+                                        placeholder="Seu nome ou empresa" data-i18n-placeholder="contact.phName" required>
                                 </div>
                                 <div class="form-field">
-                                    <label for="email">Seu E-mail</label>
+                                    <label for="email" data-i18n="contact.lblEmail">Seu E-mail</label>
                                     <input type="email" id="email" name="email" class="form-input"
-                                        placeholder="seuemail@empresa.com" required>
+                                        placeholder="seuemail@empresa.com" data-i18n-placeholder="contact.phEmail" required>
                                 </div>
                             </div>
 
                             <div class="form-field">
-                                <label for="subject">Assunto</label>
+                                <label for="subject" data-i18n="contact.lblSubject">Assunto</label>
                                 <input type="text" id="subject" name="subject" class="form-input"
-                                    placeholder="Ex: Oportunidade Full-Stack / Proposta de Projeto" required>
+                                    placeholder="Ex: Oportunidade Full-Stack / Proposta de Projeto"
+                                    data-i18n-placeholder="contact.phSubject" required>
                             </div>
 
                             <div class="form-field">
-                                <label for="message">Mensagem</label>
+                                <label for="message" data-i18n="contact.lblMessage">Mensagem</label>
                                 <textarea id="message" name="message" class="form-input"
                                     placeholder="Descreva brevemente a oportunidade, vaga ou projeto..."
-                                    required></textarea>
+                                    data-i18n-placeholder="contact.phMessage" required></textarea>
                             </div>
 
                             <button type="submit" class="btn btn-primary btn-block">
-                                <i class="fas fa-paper-plane" aria-hidden="true"></i> Enviar Mensagem
+                                <i class="fas fa-paper-plane" aria-hidden="true"></i> <span data-i18n="contact.btnSend">Enviar Mensagem</span>
                             </button>
 
                             <input type="hidden" name="_subject" value="Novo Contato do Portfólio MMaffi!">
@@ -1739,8 +1959,8 @@
         <section id="partners" class="partners-section">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-eyebrow">07 // Networking</span>
-                    <h2>Parceiros</h2>
+                    <span class="section-eyebrow" data-i18n="partners.eyebrow">07 // Networking</span>
+                    <h2 data-i18n="partners.title">Parceiros</h2>
                 </div>
                 <div class="partners-grid reveal">
                     <a href="https://csfelix.github.io" target="_blank" rel="noopener noreferrer" class="partner-card">
@@ -1772,19 +1992,19 @@
                 <span class="brand-logo" id="footer-logo" title="Clique 5 vezes para um Easter Egg!">
                     MMaffi<span class="brand-dot">.</span>
                 </span>
-                <span class="footer-tagline">Engenharia Full-Stack • Web, SaaS, Desktop &amp; Automações</span>
+                <span class="footer-tagline" data-i18n="footer.tagline">Engenharia Full-Stack • Web, SaaS, Desktop &amp; Automações</span>
             </div>
 
             <ul class="footer-nav">
-                <li><a href="#home">Início</a></li>
-                <li><a href="#about">Sobre</a></li>
-                <li><a href="#experience">Experiência</a></li>
-                <li><a href="#projects">Projetos</a></li>
-                <li><a href="#services">Especialidades</a></li>
-                <li><a href="#contact">Contato</a></li>
+                <li><a href="#home" data-i18n="nav.home">Início</a></li>
+                <li><a href="#about" data-i18n="nav.about">Sobre</a></li>
+                <li><a href="#experience" data-i18n="nav.experience">Experiência</a></li>
+                <li><a href="#projects" data-i18n="nav.projects">Projetos</a></li>
+                <li><a href="#services" data-i18n="nav.specialties">Especialidades</a></li>
+                <li><a href="#contact" data-i18n="nav.contact">Contato</a></li>
             </ul>
 
-            <p class="footer-copy">© <span id="current-year"></span> Mateus Maffi. Todos os direitos reservados.</p>
+            <p class="footer-copy">© <span id="current-year"></span> <span data-i18n="footer.rights">Mateus Maffi. Todos os direitos reservados.</span></p>
         </div>
     </footer>
 
@@ -1792,7 +2012,8 @@
     <div id="project-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true"
         aria-labelledby="modal-project-title">
         <div class="modal-dialog">
-            <button type="button" id="project-modal-close" class="modal-close" aria-label="Fechar detalhes do projeto">
+            <button type="button" id="project-modal-close" class="modal-close" aria-label="Fechar detalhes do projeto"
+                data-i18n-aria="modal.closeAria">
                 <i class="fas fa-times" aria-hidden="true"></i>
             </button>
             <div class="modal-scroll" id="modal-scroll-area">
@@ -1808,12 +2029,14 @@
                     <p id="modal-project-desc" class="modal-desc"></p>
 
                     <div class="modal-section-heading">
-                        <i class="fas fa-microchip" aria-hidden="true"></i> Destaques de Engenharia &amp; Arquitetura
+                        <i class="fas fa-microchip" aria-hidden="true"></i>
+                        <span data-i18n="modal.highlightsHeading">Destaques de Engenharia &amp; Arquitetura</span>
                     </div>
                     <ul id="modal-project-highlights" class="modal-highlights"></ul>
 
                     <div class="modal-section-heading">
-                        <i class="fas fa-layer-group" aria-hidden="true"></i> Stack Tecnológica Utilizada
+                        <i class="fas fa-layer-group" aria-hidden="true"></i>
+                        <span data-i18n="modal.stackHeading">Stack Tecnológica Utilizada</span>
                     </div>
                     <div id="modal-project-tech" class="project-tech"></div>
 
@@ -1836,7 +2059,8 @@
     </div>
 
     <!-- Back to Top Button with GPU-Smooth SVG Progress Ring -->
-    <button type="button" class="back-to-top" id="back-to-top" aria-label="Voltar ao topo">
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Voltar ao topo"
+        data-i18n-aria="footer.backTop">
         <svg viewBox="0 0 48 48" aria-hidden="true">
             <circle class="progress-ring-track" cx="24" cy="24" r="22"></circle>
             <circle class="progress-ring-bar" id="back-to-top-ring" cx="24" cy="24" r="22"></circle>
@@ -1845,6 +2069,7 @@
     </button>
 
     <!-- Consolidated Deferred Scripts -->
+    <script src="./js/i18n.js" defer></script>
     <script src="./js/projects-data.js" defer></script>
     <script src="./js/app.js" defer></script>
 </body>

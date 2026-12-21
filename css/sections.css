@@ -1062,6 +1062,260 @@
     box-shadow: 0 10px 24px -6px rgba(2, 132, 199, 0.6);
 }
 
+/* Academic Education, Teaching Soft Skills & Certifications Block */
+.credentials-block {
+    margin-top: 52px;
+    padding-top: 44px;
+    border-top: 1px solid var(--border);
+}
+
+.credentials-head {
+    margin-bottom: 24px;
+}
+
+.credentials-head h3 {
+    font-size: clamp(1.38rem, 2.5vw, 1.75rem);
+    font-weight: 800;
+}
+
+.credentials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.credential-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--duration-base) var(--ease-out),
+                border-color var(--duration-fast) ease,
+                box-shadow var(--duration-base) ease;
+}
+
+.credential-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-md);
+}
+
+.credential-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.credential-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.credential-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-light);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.credential-pill.is-emerald {
+    background: var(--emerald-soft);
+    border-color: var(--emerald-border);
+    color: var(--emerald-light);
+}
+
+.credential-pill.is-cyan {
+    background: var(--cyan-soft);
+    border-color: var(--cyan-border);
+    color: var(--cyan-light);
+}
+
+.credential-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.credential-card h4 {
+    font-size: 1.08rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.credential-org {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    margin-bottom: 8px;
+}
+
+.credential-period {
+    display: inline-block;
+    width: fit-content;
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    font-weight: 600;
+    color: var(--accent-light);
+    margin-bottom: 12px;
+}
+
+.credential-desc {
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    flex-grow: 1;
+}
+
+.credential-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+}
+
+.credential-tag {
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.cert-list {
+    margin: 6px 0 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cert-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 13px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+}
+
+.cert-row strong {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.cert-row span {
+    display: block;
+    font-size: 0.77rem;
+    color: var(--text-secondary);
+}
+
+.cert-check {
+    color: var(--emerald-light);
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.lang-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.lang-bar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    margin-bottom: 6px;
+}
+
+.lang-bar-head strong {
+    color: var(--text);
+    font-weight: 700;
+}
+
+.lang-bar-head span {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+}
+
+.lang-bar-track {
+    width: 100%;
+    height: 7px;
+    border-radius: var(--radius-full);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.lang-bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: var(--radius-full);
+    background: var(--gradient-brand);
+}
+
+.lang-bar-fill.is-cyan {
+    background: var(--gradient-corporate);
+}
+
+.credential-avail {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.credential-avail i {
+    color: var(--emerald-light);
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+.credential-avail strong {
+    color: var(--text);
+}
+
 /* --------------------------------------------------------------------------
    3. PROJECTS SECTION
    -------------------------------------------------------------------------- */
@@ -1502,6 +1756,214 @@
     margin-bottom: 20px;
 }
 
+/* GitHub Activity & Open Source Card */
+.github-card {
+    margin-top: 38px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 1.16fr 0.84fr;
+    gap: 32px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.github-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-brand);
+}
+
+.github-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.github-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.github-kicker {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-light);
+    margin-bottom: 2px;
+}
+
+.github-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.github-title-row h3 {
+    font-size: 1.38rem;
+    font-weight: 800;
+}
+
+.github-handle {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-light);
+}
+
+.github-desc {
+    font-size: 0.91rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    margin-bottom: 20px;
+}
+
+.github-langs-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.github-lang-bar {
+    display: flex;
+    width: 100%;
+    height: 10px;
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    gap: 2px;
+    background: var(--surface-2);
+    margin-bottom: 12px;
+}
+
+.github-lang-bar span {
+    display: block;
+    height: 100%;
+}
+
+.github-lang-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.github-lang-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.github-lang-legend strong {
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.github-card-side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.github-stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.github-stat {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 10px;
+    text-align: center;
+}
+
+.github-stat strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 2px;
+}
+
+.github-stat span {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    line-height: 1.3;
+}
+
+.github-pulse-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 5px;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+}
+
+.gp {
+    aspect-ratio: 1;
+    border-radius: 4px;
+    background: var(--surface-2);
+}
+
+.gp.l1 { background: rgba(16, 185, 129, 0.22); }
+.gp.l2 { background: rgba(16, 185, 129, 0.44); }
+.gp.l3 { background: rgba(16, 185, 129, 0.72); }
+.gp.l4 { background: #10b981; }
+
+.github-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.github-actions .btn {
+    flex: 1 1 auto;
+}
+
 /* Case Study Modal */
 .modal-overlay {
     position: fixed;
@@ -1741,13 +2203,24 @@
 
 .modal-footer {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
     padding-top: 18px;
     margin-top: 20px;
     border-top: 1px solid var(--border);
+}
+
+.modal-footer-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.modal-share-btn {
+    margin-left: auto;
 }
 
 .modal-status-notice {
@@ -2411,13 +2884,21 @@ textarea.form-input {
     .hero-grid,
     .about-grid,
     .contact-grid,
-    .career-timeline {
+    .career-timeline,
+    .credentials-grid,
+    .github-card {
         grid-template-columns: 1fr;
         gap: 32px;
     }
 
-    .career-timeline {
+    .career-timeline,
+    .credentials-grid {
         gap: 16px;
+    }
+
+    .github-card {
+        padding: 24px 20px;
+        gap: 22px;
     }
 
     .hero-metrics {
@@ -2587,7 +3068,28 @@ textarea.form-input {
         grid-template-columns: 1fr;
     }
 
+    .modal-footer-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
     .modal-footer .project-btn {
+        width: 100%;
+    }
+
+    .modal-share-btn {
+        margin-left: 0;
+    }
+
+    .github-stats-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .github-actions {
+        flex-direction: column;
+    }
+
+    .github-actions .btn {
         width: 100%;
     }
 }
@@ -2646,6 +3148,18 @@ textarea.form-input {
 
     .timeline-item {
         padding: 16px 14px;
+    }
+
+    .credential-card {
+        padding: 20px 16px;
+    }
+
+    .github-card {
+        padding: 20px 16px;
+    }
+
+    .github-stats-row {
+        grid-template-columns: 1fr;
     }
 
     .project-links {

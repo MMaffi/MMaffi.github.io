@@ -2,9 +2,10 @@
    MMaffi Portfolio — Unified High-Performance Application Controller
    - Single passive rAF scroll handler (cached metrics, pure GPU transforms)
    - IntersectionObserver nav spy & reveal animations (zero layout thrashing)
-   - Theme persistence, accessible mobile drawer, IDE code tabs, project filter
-     & keyboard-accessible case study modal (Personal + Corporate FX Sistemas),
-     contact helpers, async form & Easter Egg
+   - Bilingual i18n engine (PT-BR / EN-US) with localStorage persistence
+   - Deep links for Technical Case Study Modals (#projeto=<id> / #project=<id>)
+   - Cached GitHub stats, accessible mobile drawer, IDE code tabs, project
+     filters, contact helpers, async form, PWA Service Worker & Easter Egg
    ========================================================================== */
 
 (() => {
@@ -12,9 +13,16 @@
 
     const RING_CIRCUMFERENCE = 2 * Math.PI * 22; // r=22 => 138.23
     const MOBILE_DRAWER_BREAKPOINT = 1040;
+    const GH_CACHE_KEY = 'mmaffi_gh_profile_v1';
+    const GH_CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
 
-    // Shared body scroll-lock counter to prevent conflicts between drawer & modal
+    // Shared state
+    let currentLang = 'pt';
     let scrollLockCount = 0;
+    let refreshProjectCount = () => {};
+    let refreshOpenModal = () => {};
+    let openModalByKey = () => {};
+
     function setBodyScrollLock(locked) {
         if (locked) {
             scrollLockCount++;
@@ -27,6 +35,12 @@
         }
     }
 
+    function t(path) {
+        const dict = window.PORTFOLIO_I18N && window.PORTFOLIO_I18N[currentLang];
+        if (!dict) return '';
+        return path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : ''), dict);
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         initTheme();
         initScrollController();
@@ -36,8 +50,12 @@
         initCodeShowcase();
         initProjectsSection();
         initProjectModal();
+        initI18n();
+        initDeepLinks();
+        initGitHubStats();
         initContactHelpers();
         initFooterExtras();
+        initServiceWorker();
     });
 
     /* ----------------------------------------------------------------------
@@ -73,9 +91,6 @@
         document.body.removeChild(textarea);
     }
 
-    /* ----------------------------------------------------------------------
-       Keyboard Arrow Navigation for WAI-ARIA Tablists
-       ---------------------------------------------------------------------- */
     function bindTablistKeyboard(buttons) {
         const list = Array.from(buttons);
         if (list.length < 2) return;
@@ -98,6 +113,112 @@
     }
 
     /* ----------------------------------------------------------------------
+       0. Bilingual i18n Engine (PT-BR / EN-US)
+       ---------------------------------------------------------------------- */
+    function initI18n() {
+        const langButtons = document.querySelectorAll('[data-lang-switch]');
+        if (!window.PORTFOLIO_I18N) return;
+
+        const detectInitialLang = () => {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const qLang = params.get('lang');
+                if (qLang === 'en' || qLang === 'pt') return qLang;
+
+                const saved = localStorage.getItem('lang');
+                if (saved === 'en' || saved === 'pt') return saved;
+            } catch (_) {}
+            return document.documentElement.lang === 'en-US' ? 'en' : 'pt';
+        };
+
+        const applyLanguage = (lang, announce) => {
+            currentLang = lang === 'en' ? 'en' : 'pt';
+            document.documentElement.lang = currentLang === 'en' ? 'en-US' : 'pt-BR';
+
+            try {
+                localStorage.setItem('lang', currentLang);
+            } catch (_) {}
+
+            // Page metadata
+            const metaTitle = t('meta.title');
+            if (metaTitle) document.title = metaTitle;
+            const metaDesc = document.querySelector('meta[name="description"]');
+            const descVal = t('meta.description');
+            if (metaDesc && descVal) metaDesc.setAttribute('content', descVal);
+
+            // Text-only bindings
+            document.querySelectorAll('[data-i18n]').forEach((el) => {
+                const val = t(el.getAttribute('data-i18n'));
+                if (val) el.textContent = val;
+            });
+
+            // Controlled HTML bindings (bold/gradient/inline-link tags)
+            document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+                const val = t(el.getAttribute('data-i18n-html'));
+                if (val) el.innerHTML = val;
+            });
+
+            // Placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+                const val = t(el.getAttribute('data-i18n-placeholder'));
+                if (val) el.setAttribute('placeholder', val);
+            });
+
+            // Aria labels
+            document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+                const val = t(el.getAttribute('data-i18n-aria'));
+                if (val) el.setAttribute('aria-label', val);
+            });
+
+            // Contact subject pills localized payloads
+            document.querySelectorAll('.subject-pill[data-i18n-subject]').forEach((pill) => {
+                const subVal = t(pill.getAttribute('data-i18n-subject'));
+                const phVal = t(pill.getAttribute('data-i18n-ph'));
+                if (subVal) pill.setAttribute('data-subject', subVal);
+                if (phVal) pill.setAttribute('data-placeholder', phVal);
+            });
+
+            // Hero CV button automatic PDF language matching
+            const heroCv = document.getElementById('hero-cv-btn');
+            const cvHref = t('hero.cvHref');
+            if (heroCv && cvHref) heroCv.setAttribute('href', cvHref);
+
+            // Sync toggle UI active states
+            langButtons.forEach((btn) => {
+                const active = btn.getAttribute('data-lang-switch') === currentLang;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-pressed', String(active));
+            });
+
+            // Sync theme button aria-label
+            const themeBtn = document.getElementById('theme-toggle');
+            if (themeBtn) {
+                const isLight = document.documentElement.classList.contains('light-mode');
+                themeBtn.setAttribute('aria-label', isLight ? t('nav.themeDark') : t('nav.themeLight'));
+            }
+
+            // Refresh dynamic counters & open modal if active
+            refreshProjectCount();
+            refreshOpenModal();
+
+            if (announce) {
+                showToast(t('toast.langSwitched'));
+            }
+        };
+
+        langButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const nextLang = btn.getAttribute('data-lang-switch');
+                if (nextLang && nextLang !== currentLang) {
+                    applyLanguage(nextLang, true);
+                }
+            });
+        });
+
+        applyLanguage(detectInitialLang(), false);
+    }
+
+    /* ----------------------------------------------------------------------
        1. Theme Manager (synced on <html> to prevent FOUC)
        ---------------------------------------------------------------------- */
     function initTheme() {
@@ -114,15 +235,14 @@
                 toggleBtn.innerHTML = isLight
                     ? '<i class="fas fa-sun" aria-hidden="true"></i>'
                     : '<i class="fas fa-moon" aria-hidden="true"></i>';
-                toggleBtn.setAttribute(
-                    'aria-label',
-                    isLight ? 'Ativar modo escuro' : 'Ativar modo claro'
-                );
+                const label = isLight
+                    ? (t('nav.themeDark') || 'Ativar modo escuro')
+                    : (t('nav.themeLight') || 'Ativar modo claro');
+                toggleBtn.setAttribute('aria-label', label);
             }
         };
 
-        const initialLight = root.classList.contains('light-mode');
-        syncUI(initialLight);
+        syncUI(root.classList.contains('light-mode'));
 
         if (toggleBtn) {
             toggleBtn.addEventListener('click', () => {
@@ -204,7 +324,6 @@
             { passive: true }
         );
 
-        // Re-measure when layout height changes (e.g., filtering projects)
         if ('ResizeObserver' in window) {
             const ro = new ResizeObserver(() => {
                 measureMaxScroll();
@@ -221,7 +340,7 @@
     }
 
     /* ----------------------------------------------------------------------
-       3. Active Navigation Highlight via IntersectionObserver (Zero Layout Reads)
+       3. Active Navigation Highlight via IntersectionObserver
        ---------------------------------------------------------------------- */
     function initNavSpy() {
         const sections = document.querySelectorAll('main section[id]');
@@ -234,7 +353,6 @@
             linkMap.set(id, link);
         });
 
-        // Map secondary sections to their closest primary nav item
         const sectionAlias = {
             services: 'cta',
             partners: 'contact'
@@ -298,7 +416,7 @@
     }
 
     /* ----------------------------------------------------------------------
-       5. Accessible Mobile Drawer Menu (with resize guard & dedicated close)
+       5. Accessible Mobile Drawer Menu
        ---------------------------------------------------------------------- */
     function initMobileMenu() {
         const btn = document.getElementById('mobile-menu-btn');
@@ -315,7 +433,10 @@
             menu.classList.toggle('is-open', open);
             if (backdrop) backdrop.classList.toggle('is-open', open);
             btn.setAttribute('aria-expanded', String(open));
-            btn.setAttribute('aria-label', open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+            btn.setAttribute(
+                'aria-label',
+                open ? (t('nav.closeMenu') || 'Fechar menu') : (t('nav.openMenu') || 'Abrir menu')
+            );
             btn.innerHTML = open
                 ? '<i class="fas fa-times" aria-hidden="true"></i>'
                 : '<i class="fas fa-bars" aria-hidden="true"></i>';
@@ -362,7 +483,7 @@
     }
 
     /* ----------------------------------------------------------------------
-       6. Hero Interactive Code Showcase (Tabs + Keyboard Nav + Copy Snippet)
+       6. Hero Interactive Code Showcase
        ---------------------------------------------------------------------- */
     function initCodeShowcase() {
         const tabs = document.querySelectorAll('.code-tab');
@@ -374,9 +495,9 @@
         tabs.forEach((tab) => {
             tab.addEventListener('click', () => {
                 const target = tab.getAttribute('data-code-tab');
-                tabs.forEach((t) => {
-                    t.classList.remove('active');
-                    t.setAttribute('aria-selected', 'false');
+                tabs.forEach((tEl) => {
+                    tEl.classList.remove('active');
+                    tEl.setAttribute('aria-selected', 'false');
                 });
                 panels.forEach((p) => p.classList.remove('active'));
 
@@ -408,12 +529,12 @@
                 try {
                     await copyToClipboard(lines.join('\n'));
                     copyBtn.innerHTML = '<i class="fas fa-check" style="color: #34d399;" aria-hidden="true"></i>';
-                    showToast('Trecho de código copiado!');
+                    showToast(t('toast.codeCopied') || 'Trecho de código copiado!');
                     setTimeout(() => {
                         copyBtn.innerHTML = '<i class="fas fa-copy" aria-hidden="true"></i>';
                     }, 1800);
                 } catch (_) {
-                    showToast('Não foi possível copiar o trecho.');
+                    showToast(t('toast.codeFailed') || 'Não foi possível copiar o trecho.');
                 }
             });
         }
@@ -435,17 +556,10 @@
 
         bindTablistKeyboard(tabButtons);
 
-        // Precompute searchable lowercase text once for O(1) filter checks
-        const cardIndex = cards.map((card) => ({
-            el: card,
-            category: card.getAttribute('data-category') || 'web',
-            text: card.textContent.toLowerCase()
-        }));
-
-        // Dynamic tab badge counts
         const counts = { all: cards.length };
-        cardIndex.forEach(({ category }) => {
-            counts[category] = (counts[category] || 0) + 1;
+        cards.forEach((card) => {
+            const cat = card.getAttribute('data-category') || 'web';
+            counts[cat] = (counts[cat] || 0) + 1;
         });
         tabButtons.forEach((btn) => {
             const filter = btn.getAttribute('data-filter');
@@ -455,14 +569,26 @@
 
         let currentCategory = 'all';
         let currentQuery = '';
+        let lastVisibleCount = cards.length;
+
+        const updateCountText = () => {
+            if (!countLabel) return;
+            const prefix = t('proj.countPrefix') || 'Exibindo';
+            const ofWord = t('proj.countOf') || 'de';
+            const suffix = t('proj.countSuffix') || 'projetos';
+            countLabel.textContent = `${prefix} ${lastVisibleCount} ${ofWord} ${cards.length} ${suffix}`;
+        };
+
+        refreshProjectCount = updateCountText;
 
         const applyFilters = () => {
             const q = currentQuery.trim().toLowerCase();
             let visible = 0;
 
-            cardIndex.forEach(({ el, category, text }) => {
+            cards.forEach((el) => {
+                const category = el.getAttribute('data-category') || 'web';
                 const matchCat = currentCategory === 'all' || category === currentCategory;
-                const matchQuery = !q || text.includes(q);
+                const matchQuery = !q || el.textContent.toLowerCase().includes(q);
                 const show = matchCat && matchQuery;
                 el.classList.toggle('is-hidden', !show);
                 if (show) {
@@ -471,9 +597,8 @@
                 }
             });
 
-            if (countLabel) {
-                countLabel.textContent = `Exibindo ${visible} de ${cards.length} projetos`;
-            }
+            lastVisibleCount = visible;
+            updateCountText();
 
             if (emptyState) {
                 emptyState.classList.toggle('is-visible', visible === 0);
@@ -533,7 +658,7 @@
     }
 
     /* ----------------------------------------------------------------------
-       8. Technical Case Study Modal (Supports Personal, Offline & Corporate)
+       8. Technical Case Study Modal (Bilingual + Deep Link Share)
        ---------------------------------------------------------------------- */
     function initProjectModal() {
         const overlay = document.getElementById('project-modal');
@@ -554,12 +679,24 @@
 
         let lastFocusedTrigger = null;
         let isModalOpen = false;
+        let activeKey = null;
 
-        const openModal = (key, triggerEl) => {
-            const data = window.PORTFOLIO_PROJECTS && window.PORTFOLIO_PROJECTS[key];
-            if (!data) return;
+        const buildDeepLinkUrl = (key) => {
+            const hashPrefix = currentLang === 'en' ? '#project=' : '#projeto=';
+            const base =
+                window.location.origin && window.location.origin !== 'null'
+                    ? `${window.location.origin}${window.location.pathname}`
+                    : 'https://mmaffi.github.io/';
+            return `${base}${hashPrefix}${encodeURIComponent(key)}`;
+        };
 
-            lastFocusedTrigger = triggerEl || null;
+        const renderModalContent = (key) => {
+            const data =
+                typeof window.getPortfolioProject === 'function'
+                    ? window.getPortfolioProject(key, currentLang)
+                    : null;
+            if (!data) return false;
+
             imgEl.src = data.image;
             imgEl.alt = data.title;
 
@@ -608,46 +745,97 @@
                 .map((tag) => `<span class="tech-tag">${tag}</span>`)
                 .join('');
 
-            let footerHtml = '';
+            const shareLabel = t('modal.shareLink') || 'Copiar Link Direto';
+            const shareBtnHtml = `
+                <button type="button" class="project-btn project-btn-secondary modal-share-btn" id="modal-share-btn" data-share-key="${key}">
+                    <i class="fas fa-link" aria-hidden="true"></i> ${shareLabel}
+                </button>
+            `;
+
+            let noticeHtml = '';
+            let actionsHtml = '';
+
             if (data.isCorporate) {
-                footerHtml = `
+                noticeHtml = `
                     <div class="modal-status-notice is-corporate">
                         <i class="fas fa-shield-alt" aria-hidden="true"></i>
                         <span>${data.corporateNotice}</span>
                     </div>
                 `;
+                actionsHtml = `<div class="modal-footer-actions">${shareBtnHtml}</div>`;
             } else if (data.isOffline) {
-                footerHtml = `
+                noticeHtml = `
                     <div class="modal-status-notice">
                         <i class="fas fa-info-circle" aria-hidden="true"></i>
-                        <span>${data.offlineNotice || 'Projeto offline — apenas especificações técnicas disponíveis.'}</span>
+                        <span>${data.offlineNotice}</span>
                     </div>
                 `;
+                actionsHtml = `<div class="modal-footer-actions">${shareBtnHtml}</div>`;
             } else {
+                let btns = '';
                 if (data.demoUrl) {
-                    footerHtml += `
+                    btns += `
                         <a href="${data.demoUrl}" target="_blank" rel="noopener noreferrer"
                            class="project-btn project-btn-primary">
-                            <i class="fas fa-external-link-alt" aria-hidden="true"></i> ${data.demoLabel || 'Ver Demo'}
+                            <i class="fas fa-external-link-alt" aria-hidden="true"></i> ${data.demoLabel || 'Demo'}
                         </a>
                     `;
                 }
                 if (data.repoUrl) {
-                    footerHtml += `
+                    const repoLabel = t('modal.repoLabel') || 'Repositório GitHub';
+                    btns += `
                         <a href="${data.repoUrl}" target="_blank" rel="noopener noreferrer"
                            class="project-btn project-btn-secondary">
-                            <i class="fab fa-github" aria-hidden="true"></i> Repositório GitHub
+                            <i class="fab fa-github" aria-hidden="true"></i> ${repoLabel}
                         </a>
                     `;
                 }
+                actionsHtml = `<div class="modal-footer-actions">${btns}${shareBtnHtml}</div>`;
             }
-            linksEl.innerHTML = footerHtml;
 
+            linksEl.innerHTML = `${noticeHtml}${actionsHtml}`;
+
+            const shareBtn = document.getElementById('modal-share-btn');
+            if (shareBtn) {
+                shareBtn.addEventListener('click', async () => {
+                    const url = buildDeepLinkUrl(key);
+                    try {
+                        await copyToClipboard(url);
+                        shareBtn.innerHTML = `<i class="fas fa-check" aria-hidden="true"></i> ${t('modal.shareCopied') || 'Link Copiado!'}`;
+                        showToast(t('toast.linkCopied') || 'Link direto do projeto copiado!');
+                        setTimeout(() => {
+                            if (document.body.contains(shareBtn)) {
+                                shareBtn.innerHTML = `<i class="fas fa-link" aria-hidden="true"></i> ${t('modal.shareLink') || 'Copiar Link Direto'}`;
+                            }
+                        }, 2000);
+                    } catch (_) {
+                        showToast(url);
+                    }
+                });
+            }
+
+            return true;
+        };
+
+        const openModal = (key, triggerEl, options) => {
+            const opts = options || {};
+            if (!renderModalContent(key)) return;
+
+            activeKey = key;
+            lastFocusedTrigger = triggerEl || null;
             if (scrollBody) scrollBody.scrollTop = 0;
 
             if (!isModalOpen) {
                 isModalOpen = true;
                 setBodyScrollLock(true);
+            }
+
+            // Sync URL deep-link hash cleanly without polluting history stack
+            if (!opts.skipHashSync && window.history && typeof window.history.replaceState === 'function') {
+                const hashPrefix = currentLang === 'en' ? '#project=' : '#projeto=';
+                try {
+                    window.history.replaceState(null, '', `${hashPrefix}${encodeURIComponent(key)}`);
+                } catch (_) {}
             }
 
             overlay.classList.add('is-open');
@@ -658,12 +846,32 @@
         const closeModal = () => {
             if (!isModalOpen) return;
             isModalOpen = false;
+            activeKey = null;
             overlay.classList.remove('is-open');
             overlay.setAttribute('aria-hidden', 'true');
             setBodyScrollLock(false);
+
+            // Clean project deep-link hash so reloads don't re-open the closed modal
+            if (
+                /^#(projeto|project)=/i.test(window.location.hash) &&
+                window.history &&
+                typeof window.history.replaceState === 'function'
+            ) {
+                try {
+                    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+                } catch (_) {}
+            }
+
             if (lastFocusedTrigger) {
                 lastFocusedTrigger.focus();
                 lastFocusedTrigger = null;
+            }
+        };
+
+        openModalByKey = (key, opts) => openModal(key, null, opts);
+        refreshOpenModal = () => {
+            if (isModalOpen && activeKey) {
+                renderModalContent(activeKey);
             }
         };
 
@@ -687,7 +895,6 @@
                 return;
             }
 
-            // Accessible focus trap inside dialog
             if (e.key === 'Tab') {
                 const focusables = dialog.querySelectorAll(
                     'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -708,6 +915,84 @@
     }
 
     /* ----------------------------------------------------------------------
+       8.5. Deep Link Router (#projeto=<id>, #project=<id>, ?projeto=<id>)
+       ---------------------------------------------------------------------- */
+    function initDeepLinks() {
+        const extractProjectKey = () => {
+            const hash = window.location.hash || '';
+            const hashMatch = hash.match(/^#(?:projeto|project)=([a-z0-9_-]+)$/i);
+            if (hashMatch) return hashMatch[1].toLowerCase();
+
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const qp = params.get('projeto') || params.get('project');
+                if (qp && /^[a-z0-9_-]+$/i.test(qp)) return qp.toLowerCase();
+            } catch (_) {}
+
+            return null;
+        };
+
+        const handleRoute = () => {
+            const key = extractProjectKey();
+            if (!key || !window.PORTFOLIO_PROJECTS || !window.PORTFOLIO_PROJECTS[key]) return;
+
+            const sectionId = window.PORTFOLIO_PROJECTS[key].section || 'projects';
+            const sectionEl = document.getElementById(sectionId);
+            if (sectionEl) {
+                sectionEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+            }
+            openModalByKey(key, { skipHashSync: true });
+        };
+
+        handleRoute();
+        window.addEventListener('hashchange', handleRoute);
+    }
+
+    /* ----------------------------------------------------------------------
+       8.8. GitHub Public Activity Card (Static Instant + 6h Cached Refresh)
+       ---------------------------------------------------------------------- */
+    function initGitHubStats() {
+        const reposEl = document.getElementById('gh-repos-count');
+        if (!reposEl) return;
+
+        const applyStats = (data) => {
+            if (data && typeof data.public_repos === 'number' && data.public_repos > 0) {
+                reposEl.textContent = `${data.public_repos}+`;
+            }
+        };
+
+        // Check localStorage cache first
+        try {
+            const raw = localStorage.getItem(GH_CACHE_KEY);
+            if (raw) {
+                const cached = JSON.parse(raw);
+                if (cached && cached.data) {
+                    applyStats(cached.data);
+                    if (Date.now() - cached.ts < GH_CACHE_TTL_MS) {
+                        return;
+                    }
+                }
+            }
+        } catch (_) {}
+
+        // Non-blocking background refresh (gracefully ignored offline or rate-limited)
+        if (typeof window.fetch !== 'function') return;
+        fetch('https://api.github.com/users/MMaffi', {
+            headers: { Accept: 'application/vnd.github+json' }
+        })
+            .then((res) => (res.ok ? res.json() : null))
+            .then((json) => {
+                if (!json || typeof json.public_repos !== 'number') return;
+                const payload = { public_repos: json.public_repos };
+                applyStats(payload);
+                try {
+                    localStorage.setItem(GH_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: payload }));
+                } catch (_) {}
+            })
+            .catch(() => {});
+    }
+
+    /* ----------------------------------------------------------------------
        9. Contact Helpers (Copy Email, Subject Pills, Async FormSubmit)
        ---------------------------------------------------------------------- */
     function initContactHelpers() {
@@ -716,14 +1001,13 @@
             copyEmailBtn.addEventListener('click', async () => {
                 try {
                     await copyToClipboard('mm.maffi@outlook.com');
-                    showToast('E-mail copiado com sucesso!');
-                    const original = copyEmailBtn.innerHTML;
-                    copyEmailBtn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Copiado!';
+                    showToast(t('toast.emailCopied') || 'E-mail copiado com sucesso!');
+                    copyEmailBtn.innerHTML = `<i class="fas fa-check" aria-hidden="true"></i> ${t('contact.copied') || 'Copiado!'}`;
                     setTimeout(() => {
-                        copyEmailBtn.innerHTML = original;
+                        copyEmailBtn.innerHTML = `<i class="fas fa-copy" aria-hidden="true"></i> <span data-i18n="contact.copyEmail">${t('contact.copyEmail') || 'Copiar E-mail'}</span>`;
                     }, 2000);
                 } catch (_) {
-                    showToast('Copie manualmente: mm.maffi@outlook.com');
+                    showToast(t('toast.emailManual') || 'Copie manualmente: mm.maffi@outlook.com');
                 }
             });
         }
@@ -752,11 +1036,10 @@
             contactForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const submitBtn = contactForm.querySelector('button[type="submit"]');
-                const originalHTML = submitBtn ? submitBtn.innerHTML : '';
 
                 if (submitBtn) {
                     submitBtn.disabled = true;
-                    submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i> Enviando...';
+                    submitBtn.innerHTML = `<i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i> ${t('contact.btnSending') || 'Enviando...'}`;
                 }
 
                 try {
@@ -766,18 +1049,18 @@
                         headers: { Accept: 'application/json' }
                     });
                     if (response.ok) {
-                        showToast('Mensagem enviada com sucesso! Responderei em breve.');
+                        showToast(t('toast.msgSent') || 'Mensagem enviada com sucesso!');
                     } else {
-                        showToast('Mensagem recebida! Responderei em breve.');
+                        showToast(t('toast.msgReceived') || 'Mensagem recebida!');
                     }
                     contactForm.reset();
                     pills.forEach((p) => p.classList.remove('active'));
                 } catch (_) {
-                    showToast('Conexão instável. Você pode enviar direto para mm.maffi@outlook.com');
+                    showToast(t('toast.msgError') || 'Conexão instável. Envie para mm.maffi@outlook.com');
                 } finally {
                     if (submitBtn) {
                         submitBtn.disabled = false;
-                        submitBtn.innerHTML = originalHTML;
+                        submitBtn.innerHTML = `<i class="fas fa-paper-plane" aria-hidden="true"></i> <span data-i18n="contact.btnSend">${t('contact.btnSend') || 'Enviar Mensagem'}</span>`;
                     }
                 }
             });
@@ -816,5 +1099,19 @@
                 }, 5600);
             }
         });
+    }
+
+    /* ----------------------------------------------------------------------
+       11. Safe Network-First PWA Service Worker Registration
+       ---------------------------------------------------------------------- */
+    function initServiceWorker() {
+        if (
+            'serviceWorker' in navigator &&
+            (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+        ) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
     }
 })();

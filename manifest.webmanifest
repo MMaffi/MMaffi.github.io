@@ -1,0 +1,27 @@
+{
+  "name": "Mateus Maffi (MMaffi) — Portfólio Full-Stack",
+  "short_name": "MMaffi",
+  "description": "Portfólio profissional de Mateus Maffi — Engenheiro de Software e Desenvolvedor Full-Stack (Next.js, React, TypeScript, Prisma, MySQL, SaaS Multi-Tenant e Python).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#07080d",
+  "theme_color": "#6366f1",
+  "lang": "pt-BR",
+  "categories": ["portfolio", "developer", "technology"],
+  "icons": [
+    {
+      "src": "./images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
