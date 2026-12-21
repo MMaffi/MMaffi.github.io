@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Arquitetura visual do FX Imóveis — Ecossistema SaaS Multi-Tenant de Gestão Imobiliária">
+  <defs>
+    <linearGradient id="bg-imoveis" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b101d"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#081a1c"/>
+    </linearGradient>
+    <radialGradient id="glow-i1" cx="80%" cy="16%" r="55%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-i2" cx="18%" cy="84%" r="52%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid-i" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="500" fill="url(#bg-imoveis)"/>
+  <rect width="800" height="500" fill="url(#grid-i)"/>
+  <rect width="800" height="500" fill="url(#glow-i1)"/>
+  <rect width="800" height="500" fill="url(#glow-i2)"/>
+
+  <!-- Desktop Panel Window (CRM Kanban + Contracts) -->
+  <rect x="44" y="64" width="520" height="388" rx="18" fill="#101627" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1.2"/>
+  <rect x="44" y="64" width="520" height="40" rx="18" fill="#151e34"/>
+  <rect x="44" y="88" width="520" height="16" fill="#151e34"/>
+  <line x1="44" y1="104" x2="564" y2="104" stroke="#ffffff" stroke-opacity="0.08"/>
+
+  <circle cx="68" cy="84" r="4.8" fill="#f43f5e" opacity="0.85"/>
+  <circle cx="85" cy="84" r="4.8" fill="#f59e0b" opacity="0.85"/>
+  <circle cx="102" cy="84" r="4.8" fill="#10b981" opacity="0.85"/>
+  <rect x="124" y="75" width="194" height="18" rx="9" fill="#0b1020" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="137" y="87.5" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="600">imobiliaria.fx-imoveis // CRM</text>
+
+  <rect x="434" y="73" width="114" height="22" rx="11" fill="#6366f1" fill-opacity="0.2" stroke="#818cf8" stroke-opacity="0.45"/>
+  <text x="491" y="87.5" text-anchor="middle" fill="#c7d2fe" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700">Monorepo SaaS</text>
+
+  <!-- Kanban Header -->
+  <text x="64" y="130" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Pipeline Comercial Kanban &amp; Gestão</text>
+  <text x="64" y="146" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="10">Drag &amp; Drop • Agenda de Visitas • Contratos • NFS-e / XML</text>
+
+  <!-- 3 Kanban Columns -->
+  <!-- Col 1 -->
+  <rect x="64" y="162" width="152" height="214" rx="11" fill="#0b1120" stroke="#ffffff" stroke-opacity="0.06"/>
+  <circle cx="80" cy="180" r="4" fill="#38bdf8"/>
+  <text x="90" y="184" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="700">Novos Leads</text>
+  <rect x="74" y="198" width="132" height="68" rx="8" fill="#131c33" stroke="#ffffff" stroke-opacity="0.07"/>
+  <rect x="84" y="210" width="76" height="8" rx="4" fill="#cbd5e1" opacity="0.8"/>
+  <rect x="84" y="226" width="108" height="6" rx="3" fill="#475569"/>
+  <rect x="84" y="242" width="54" height="14" rx="7" fill="#38bdf8" fill-opacity="0.18"/>
+  <text x="111" y="252" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, Consolas, monospace" font-size="8.5" font-weight="700">Vitrine</text>
+
+  <rect x="74" y="276" width="132" height="68" rx="8" fill="#131c33" stroke="#ffffff" stroke-opacity="0.07"/>
+  <rect x="84" y="288" width="88" height="8" rx="4" fill="#cbd5e1" opacity="0.7"/>
+  <rect x="84" y="304" width="96" height="6" rx="3" fill="#475569"/>
+  <rect x="84" y="320" width="60" height="14" rx="7" fill="#6366f1" fill-opacity="0.22"/>
+  <text x="114" y="330" text-anchor="middle" fill="#c7d2fe" font-family="ui-monospace, Consolas, monospace" font-size="8.5" font-weight="700">Locação</text>
+
+  <!-- Col 2 -->
+  <rect x="228" y="162" width="152" height="214" rx="11" fill="#0b1120" stroke="#ffffff" stroke-opacity="0.06"/>
+  <circle cx="244" cy="180" r="4" fill="#f59e0b"/>
+  <text x="254" y="184" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="700">Visita / Proposta</text>
+  <rect x="238" y="198" width="132" height="78" rx="8" fill="#15213b" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <rect x="248" y="210" width="92" height="8" rx="4" fill="#f8fafc"/>
+  <rect x="248" y="226" width="104" height="6" rx="3" fill="#64748b"/>
+  <rect x="248" y="240" width="76" height="6" rx="3" fill="#475569"/>
+  <rect x="248" y="254" width="68" height="14" rx="7" fill="#f59e0b" fill-opacity="0.2"/>
+  <text x="282" y="264" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, Consolas, monospace" font-size="8.5" font-weight="700">Agenda 360</text>
+
+  <rect x="238" y="286" width="132" height="60" rx="8" fill="#131c33" stroke="#ffffff" stroke-opacity="0.07"/>
+  <rect x="248" y="298" width="84" height="8" rx="4" fill="#cbd5e1" opacity="0.7"/>
+  <rect x="248" y="314" width="96" height="6" rx="3" fill="#475569"/>
+  <rect x="248" y="328" width="60" height="6" rx="3" fill="#334155"/>
+
+  <!-- Col 3 -->
+  <rect x="392" y="162" width="152" height="214" rx="11" fill="#0b1120" stroke="#ffffff" stroke-opacity="0.06"/>
+  <circle cx="408" cy="180" r="4" fill="#10b981"/>
+  <text x="418" y="184" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="700">Contrato Ativo</text>
+  <rect x="402" y="198" width="132" height="72" rx="8" fill="#102527" stroke="#10b981" stroke-opacity="0.45"/>
+  <rect x="412" y="210" width="82" height="8" rx="4" fill="#d1fae5"/>
+  <rect x="412" y="226" width="102" height="6" rx="3" fill="#34d399" opacity="0.5"/>
+  <rect x="412" y="244" width="76" height="16" rx="8" fill="#10b981" fill-opacity="0.22"/>
+  <text x="450" y="255" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="8.5" font-weight="700">✓ NFS-e A1</text>
+
+  <rect x="402" y="280" width="132" height="64" rx="8" fill="#131c33" stroke="#ffffff" stroke-opacity="0.07"/>
+  <rect x="412" y="292" width="90" height="8" rx="4" fill="#cbd5e1" opacity="0.7"/>
+  <rect x="412" y="308" width="80" height="6" rx="3" fill="#475569"/>
+  <rect x="412" y="322" width="66" height="12" rx="6" fill="#10b981" fill-opacity="0.16"/>
+  <text x="445" y="331" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="8">Reajuste Auto</text>
+
+  <!-- Bottom Arch Strip inside Desktop Card -->
+  <rect x="64" y="390" width="480" height="44" rx="10" fill="#0c1222" stroke="#ffffff" stroke-opacity="0.07"/>
+  <text x="80" y="416" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="10">packages/:</text>
+  <rect x="150" y="401" width="84" height="22" rx="11" fill="#6366f1" fill-opacity="0.18"/>
+  <text x="192" y="415.5" text-anchor="middle" fill="#a5b4fc" font-family="ui-monospace, Consolas, monospace" font-size="9.5">db-master</text>
+  <rect x="242" y="401" width="84" height="22" rx="11" fill="#10b981" fill-opacity="0.18"/>
+  <text x="284" y="415.5" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="9.5">db-tenant</text>
+  <rect x="334" y="401" width="96" height="22" rx="11" fill="#38bdf8" fill-opacity="0.18"/>
+  <text x="382" y="415.5" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, Consolas, monospace" font-size="9.5">Cloudflare R2</text>
+  <rect x="438" y="401" width="92" height="22" rx="11" fill="#f59e0b" fill-opacity="0.16"/>
+  <text x="484" y="415.5" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, Consolas, monospace" font-size="9.5">White-Label</text>
+
+  <!-- Mobile Phone Card (Mobile-First Inspection & Showcase) -->
+  <rect x="586" y="84" width="170" height="348" rx="26" fill="#0d1426" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.6"/>
+  <rect x="646" y="96" width="50" height="5" rx="2.5" fill="#334155"/>
+  <text x="604" y="126" fill="#34d399" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700">MOBILE-FIRST</text>
+  <text x="604" y="144" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800">Vistoria &amp; Laudo</text>
+
+  <!-- Photo Grid Mockup on Phone -->
+  <rect x="604" y="158" width="63" height="52" rx="8" fill="#16223c" stroke="#ffffff" stroke-opacity="0.1"/>
+  <rect x="675" y="158" width="63" height="52" rx="8" fill="#16223c" stroke="#ffffff" stroke-opacity="0.1"/>
+  <circle cx="622" cy="176" r="6" fill="#38bdf8" opacity="0.6"/>
+  <path d="M608 204 L624 186 L638 197 L652 182 L663 204 Z" fill="#10b981" opacity="0.45"/>
+  <circle cx="693" cy="176" r="6" fill="#818cf8" opacity="0.6"/>
+  <path d="M679 204 L696 184 L710 195 L724 180 L734 204 Z" fill="#38bdf8" opacity="0.45"/>
+
+  <!-- Checklist Items -->
+  <rect x="604" y="222" width="134" height="32" rx="8" fill="#121d36"/>
+  <circle cx="618" cy="238" r="6" fill="#10b981"/>
+  <text x="631" y="241.5" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="600">Sala • Condição Boa</text>
+
+  <rect x="604" y="262" width="134" height="32" rx="8" fill="#121d36"/>
+  <circle cx="618" cy="278" r="6" fill="#10b981"/>
+  <text x="631" y="281.5" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="600">Cozinha • Fotos R2</text>
+
+  <rect x="604" y="302" width="134" height="32" rx="8" fill="#121d36"/>
+  <circle cx="618" cy="318" r="6" fill="#38bdf8"/>
+  <text x="631" y="321.5" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="600">Assinatura Digital</text>
+
+  <!-- Generate PDF Button on Phone -->
+  <rect x="604" y="350" width="134" height="34" rx="10" fill="#10b981"/>
+  <text x="671" y="371" text-anchor="middle" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="700">Gerar Laudo PDF</text>
+
+  <text x="671" y="408" text-anchor="middle" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="9">Sharp + Signed URLs</text>
+</svg>

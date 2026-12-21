@@ -9,9 +9,9 @@
 
     <!-- Primary Meta Tags -->
     <meta name="description"
-        content="Portfólio profissional de Mateus Maffi (MMaffi), Desenvolvedor Full-Stack especializado em aplicações web modernas (Next.js, React, TypeScript), plataformas SaaS como o Kyunfi, sistemas desktop em Python e bancos de dados SQL.">
+        content="Portfólio profissional de Mateus Maffi (MMaffi), Desenvolvedor Full-Stack na FX Sistemas especializado em plataformas SaaS multi-tenant (Next.js, React, TypeScript, Prisma, MySQL), produtos como o Kyunfi, sistemas desktop em Python e arquiteturas seguras.">
     <meta name="keywords"
-        content="Mateus Maffi, MMaffi, Desenvolvedor Full-Stack, Engenheiro de Software, Next.js, React, TypeScript, Node.js, Python, MySQL, PostgreSQL, Firebird, Sequelize, TailwindCSS, Kyunfi, Portfólio">
+        content="Mateus Maffi, MMaffi, Desenvolvedor Full-Stack, Engenheiro de Software, FX Sistemas, SaaS Multi-Tenant, Next.js, React, TypeScript, Node.js, Prisma ORM, Python, MySQL, PostgreSQL, Firebird, Sequelize, TailwindCSS, Cloudflare R2, Kyunfi, Portfólio">
     <meta name="author" content="Mateus Maffi (@MMaffi)">
     <meta name="theme-color" content="#07080d">
 
@@ -20,7 +20,7 @@
     <meta property="og:url" content="https://mmaffi.github.io/">
     <meta property="og:title" content="Mateus Maffi (MMaffi) — Engenheiro de Software &amp; Full-Stack">
     <meta property="og:description"
-        content="Portfólio profissional de Mateus Maffi (MMaffi): plataformas SaaS em produção, aplicações web modernas, sistemas desktop e automações de alta performance.">
+        content="Portfólio profissional de Mateus Maffi (MMaffi): plataformas SaaS multi-tenant corporativas na FX Sistemas, produtos próprios em produção, sistemas desktop e automações de alta performance.">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:image"
         content="https://opengraph.b-cdn.net/production/images/9ddc00db-9a88-42df-a342-86b0cfccc08f.png?token=YBawf6cK5NRXPwZ58n42Wl1b8BX8E7I7sY0uM-wisI8&height=630&width=1200&expires=33270989846">
@@ -70,22 +70,28 @@
           ],
           "knowsAbout": [
             "Desenvolvimento Web Full-Stack",
+            "Arquitetura SaaS Multi-Tenant",
             "Next.js",
             "React",
             "TypeScript",
             "JavaScript (ES6+)",
             "Node.js",
             "Python",
+            "Prisma ORM",
             "MySQL",
             "PostgreSQL",
             "Firebird SQL",
             "Sequelize ORM",
             "MongoDB",
             "TailwindCSS",
+            "Cloudflare R2 / S3",
+            "Monorepo",
+            "Zustand",
             "Zod Validation",
             "Progressive Web Apps (PWA)",
             "Web Push Notifications",
             "APIs RESTful",
+            "Segurança Corporativa, RBAC, 2FA & LGPD",
             "Testes Automatizados (Vitest)",
             "Git & GitHub"
           ]
@@ -215,14 +221,21 @@
 
             <nav aria-label="Navegação principal">
                 <ul class="nav-menu" id="nav-menu">
+                    <li class="nav-mobile-header">
+                        <span class="nav-mobile-brand">MMaffi<span class="brand-dot">.</span></span>
+                        <button type="button" class="icon-btn nav-mobile-close" id="mobile-menu-close"
+                            aria-label="Fechar menu de navegação">
+                            <i class="fas fa-times" aria-hidden="true"></i>
+                        </button>
+                    </li>
                     <li><a href="#home" class="nav-link active">Início</a></li>
                     <li><a href="#about" class="nav-link">Sobre</a></li>
+                    <li><a href="#experience" class="nav-link">Experiência</a></li>
                     <li><a href="#projects" class="nav-link">Projetos</a></li>
                     <li><a href="#cta" class="nav-link">Serviços</a></li>
-                    <li><a href="#services" class="nav-link">Especialidades</a></li>
                     <li><a href="#contact" class="nav-link">Contato</a></li>
                     <li class="nav-mobile-footer">
-                        <a href="#contact" class="btn btn-primary btn-sm">
+                        <a href="#contact" class="btn btn-primary btn-sm btn-block">
                             <i class="fas fa-paper-plane" aria-hidden="true"></i> Falar Comigo
                         </a>
                     </li>
@@ -264,17 +277,18 @@
 
                         <p class="hero-intro reveal is-visible">
                             <span class="hero-greeting">Olá, sou o Mateus Maffi.</span>
-                            Especializado em aplicações web modernas, plataformas SaaS de alta precisão, softwares
-                            desktop em Python e automações. Transformo requisitos complexos em código limpo, seguro e
-                            rápido.
+                            Desenvolvedor Full-Stack na <strong>FX Sistemas</strong> arquitetando plataformas SaaS
+                            multi-tenant corporativas, produtos próprios de alta precisão como o Kyunfi, sistemas
+                            desktop em Python e automações. Transformo requisitos complexos em software limpo, seguro e
+                            escalável.
                         </p>
 
                         <div class="hero-actions reveal is-visible">
-                            <a href="#projects" class="btn btn-primary">
-                                <i class="fas fa-layer-group" aria-hidden="true"></i> Explorar Projetos
+                            <a href="#experience" class="btn btn-primary">
+                                <i class="fas fa-building" aria-hidden="true"></i> Sistemas Corporativos
                             </a>
-                            <a href="#contact" class="btn btn-secondary">
-                                <i class="fas fa-comments" aria-hidden="true"></i> Entrar em Contato
+                            <a href="#projects" class="btn btn-secondary">
+                                <i class="fas fa-layer-group" aria-hidden="true"></i> Projetos Autorais
                             </a>
                             <a href="./public/MMaffi Currículo Versão PT-BR.pdf" class="btn btn-ghost" download>
                                 <i class="fas fa-file-arrow-down" aria-hidden="true"></i> Baixar CV
@@ -305,7 +319,7 @@
                                 <i class="fas fa-bolt emerald" aria-hidden="true"></i> Next.js 16 • TypeScript Strict
                             </span>
                             <span class="code-chip">
-                                <i class="fas fa-database cyan" aria-hidden="true"></i> SQL • ACID • Clean Architecture
+                                <i class="fas fa-database cyan" aria-hidden="true"></i> Multi-Tenant • Prisma • SQL
                             </span>
                         </div>
 
@@ -321,12 +335,17 @@
                                     <button type="button" class="code-tab active" data-code-tab="profile" role="tab"
                                         aria-selected="true">
                                         <i class="fas fa-file-code" style="color: #38bdf8;" aria-hidden="true"></i>
-                                        mateus_maffi.ts
+                                        perfil.ts
+                                    </button>
+                                    <button type="button" class="code-tab" data-code-tab="multitenant" role="tab"
+                                        aria-selected="false">
+                                        <i class="fas fa-server" style="color: #a78bfa;" aria-hidden="true"></i>
+                                        multi_tenant.ts
                                     </button>
                                     <button type="button" class="code-tab" data-code-tab="kyunfi" role="tab"
                                         aria-selected="false">
                                         <i class="fas fa-chart-pie" style="color: #34d399;" aria-hidden="true"></i>
-                                        kyunfi_engine.ts
+                                        kyunfi.ts
                                     </button>
                                     <button type="button" class="code-tab" data-code-tab="stack" role="tab"
                                         aria-selected="false">
@@ -347,18 +366,33 @@
                                     <div class="code-line"><span class="code-ln">2</span><span class="code-text indent-1"><span class="tok-prop">name</span>: <span class="tok-str">"Mateus Maffi (@MMaffi)"</span>,</span></div>
                                     <div class="code-line"><span class="code-ln">3</span><span class="code-text indent-1"><span class="tok-prop">role</span>: <span class="tok-str">"Full-Stack Developer @ FX Sistemas"</span>,</span></div>
                                     <div class="code-line"><span class="code-ln">4</span><span class="code-text indent-1"><span class="tok-prop">education</span>: <span class="tok-str">"Sistemas de Informação @ UFMS"</span>,</span></div>
-                                    <div class="code-line"><span class="code-ln">5</span><span class="code-text indent-1"><span class="tok-prop">coreStack</span>: [</span></div>
-                                    <div class="code-line"><span class="code-ln">6</span><span class="code-text indent-2"><span class="tok-str">"Next.js"</span>, <span class="tok-str">"React"</span>, <span class="tok-str">"TypeScript"</span>,</span></div>
-                                    <div class="code-line"><span class="code-ln">7</span><span class="code-text indent-2"><span class="tok-str">"Node.js"</span>, <span class="tok-str">"Python"</span>, <span class="tok-str">"MySQL / PostgreSQL"</span></span></div>
-                                    <div class="code-line"><span class="code-ln">8</span><span class="code-text indent-1">],</span></div>
-                                    <div class="code-line"><span class="code-ln">9</span><span class="code-text indent-1"><span class="tok-prop">flagshipProduct</span>: <span class="tok-str">"https://kyunfi.com.br"</span>,</span></div>
-                                    <div class="code-line"><span class="code-ln">10</span><span class="code-text indent-1"><span class="tok-prop">engineeringFocus</span>: [</span></div>
-                                    <div class="code-line"><span class="code-ln">11</span><span class="code-text indent-2"><span class="tok-str">"Arquitetura em Camadas &amp; Clean Code"</span>,</span></div>
-                                    <div class="code-line"><span class="code-ln">12</span><span class="code-text indent-2"><span class="tok-str">"Segurança (2FA, JWT HttpOnly, Zero-IDOR)"</span>,</span></div>
-                                    <div class="code-line"><span class="code-ln">13</span><span class="code-text indent-2"><span class="tok-str">"Performance Web &amp; UX Responsiva"</span></span></div>
-                                    <div class="code-line"><span class="code-ln">14</span><span class="code-text indent-1">],</span></div>
-                                    <div class="code-line"><span class="code-ln">15</span><span class="code-text indent-1"><span class="tok-prop">openToOpportunities</span>: <span class="tok-num">true</span></span></div>
-                                    <div class="code-line"><span class="code-ln">16</span><span class="code-text">};</span></div>
+                                    <div class="code-line"><span class="code-ln">5</span><span class="code-text indent-1"><span class="tok-prop">enterpriseSystems</span>: [</span></div>
+                                    <div class="code-line"><span class="code-ln">6</span><span class="code-text indent-2"><span class="tok-str">"FX Compras"</span>, <span class="tok-str">"FX Imóveis"</span>, <span class="tok-str">"FX Ouvidoria"</span></span></div>
+                                    <div class="code-line"><span class="code-ln">7</span><span class="code-text indent-1">],</span></div>
+                                    <div class="code-line"><span class="code-ln">8</span><span class="code-text indent-1"><span class="tok-prop">flagshipPersonal</span>: <span class="tok-str">"Kyunfi (kyunfi.com.br)"</span>,</span></div>
+                                    <div class="code-line"><span class="code-ln">9</span><span class="code-text indent-1"><span class="tok-prop">engineeringFocus</span>: [</span></div>
+                                    <div class="code-line"><span class="code-ln">10</span><span class="code-text indent-2"><span class="tok-str">"SaaS Multi-Tenant &amp; Database-per-Tenant"</span>,</span></div>
+                                    <div class="code-line"><span class="code-ln">11</span><span class="code-text indent-2"><span class="tok-str">"Segurança (RBAC, 2FA, JWT, LGPD, SHA-256)"</span>,</span></div>
+                                    <div class="code-line"><span class="code-ln">12</span><span class="code-text indent-2"><span class="tok-str">"Arquitetura Limpa, Performance &amp; UX Mobile"</span></span></div>
+                                    <div class="code-line"><span class="code-ln">13</span><span class="code-text indent-1">],</span></div>
+                                    <div class="code-line"><span class="code-ln">14</span><span class="code-text indent-1"><span class="tok-prop">openToOpportunities</span>: <span class="tok-num">true</span></span></div>
+                                    <div class="code-line"><span class="code-ln">15</span><span class="code-text">};</span></div>
+                                </div>
+
+                                <div class="code-panel" id="code-panel-multitenant" role="tabpanel">
+                                    <div class="code-line"><span class="code-ln">1</span><span class="code-text"><span class="tok-cm">// Padrão Arquitetural: Isolamento Database-per-Tenant + Auditoria</span></span></div>
+                                    <div class="code-line"><span class="code-ln">2</span><span class="code-text"><span class="tok-kw">export async function</span> <span class="tok-fn">resolveTenantScope</span>(<span class="tok-prop">host</span>: <span class="tok-type">string</span>) {</span></div>
+                                    <div class="code-line"><span class="code-ln">3</span><span class="code-text indent-1"><span class="tok-kw">const</span> <span class="tok-prop">slug</span> = <span class="tok-fn">extractVerifiedSubdomain</span>(host);</span></div>
+                                    <div class="code-line"><span class="code-ln">4</span><span class="code-text indent-1"><span class="tok-kw">const</span> <span class="tok-prop">tenant</span> = <span class="tok-kw">await</span> masterDb.<span class="tok-fn">findActiveTenant</span>(slug);</span></div>
+                                    <div class="code-line"><span class="code-ln">5</span><span class="code-text indent-1"><span class="tok-kw">if</span> (!tenant) <span class="tok-kw">throw new</span> <span class="tok-type">TenantUnavailableError</span>();</span></div>
+                                    <div class="code-line"><span class="code-ln">6</span><span class="code-text indent-1"><span class="tok-kw">const</span> <span class="tok-prop">db</span> = <span class="tok-fn">getIsolatedPrismaClient</span>(tenant.id);</span></div>
+                                    <div class="code-line"><span class="code-ln">7</span><span class="code-text indent-1"><span class="tok-kw">return</span> {</span></div>
+                                    <div class="code-line"><span class="code-ln">8</span><span class="code-text indent-2"><span class="tok-prop">db</span>: db.<span class="tok-fn">$extends</span>(<span class="tok-fn">withImmutableAuditTrail</span>()),</span></div>
+                                    <div class="code-line"><span class="code-ln">9</span><span class="code-text indent-2"><span class="tok-prop">storage</span>: <span class="tok-str">"Cloudflare R2 • Signed URLs"</span>,</span></div>
+                                    <div class="code-line"><span class="code-ln">10</span><span class="code-text indent-2"><span class="tok-prop">isolation</span>: <span class="tok-str">"Physical MySQL per Tenant"</span>,</span></div>
+                                    <div class="code-line"><span class="code-ln">11</span><span class="code-text indent-2"><span class="tok-prop">auth</span>: <span class="tok-str">"Scoped JWT HttpOnly + RBAC + 2FA"</span></span></div>
+                                    <div class="code-line"><span class="code-ln">12</span><span class="code-text indent-1">};</span></div>
+                                    <div class="code-line"><span class="code-ln">13</span><span class="code-text">}</span></div>
                                 </div>
 
                                 <div class="code-panel" id="code-panel-kyunfi" role="tabpanel">
@@ -386,15 +420,14 @@
                                     <div class="code-line"><span class="code-ln">3</span><span class="code-text indent-2"><span class="tok-str">"Next.js 16"</span>, <span class="tok-str">"React 19"</span>, <span class="tok-str">"TypeScript"</span>, <span class="tok-str">"TailwindCSS"</span></span></div>
                                     <div class="code-line"><span class="code-ln">4</span><span class="code-text indent-1">],</span></div>
                                     <div class="code-line"><span class="code-ln">5</span><span class="code-text indent-1"><span class="tok-prop">"backend"</span>: [</span></div>
-                                    <div class="code-line"><span class="code-ln">6</span><span class="code-text indent-2"><span class="tok-str">"Node.js"</span>, <span class="tok-str">"Server Actions"</span>, <span class="tok-str">"Python"</span>, <span class="tok-str">"REST APIs"</span></span></div>
+                                    <div class="code-line"><span class="code-ln">6</span><span class="code-text indent-2"><span class="tok-str">"Node.js"</span>, <span class="tok-str">"Server Actions"</span>, <span class="tok-str">"Monorepo"</span>, <span class="tok-str">"Python"</span></span></div>
                                     <div class="code-line"><span class="code-ln">7</span><span class="code-text indent-1">],</span></div>
-                                    <div class="code-line"><span class="code-ln">8</span><span class="code-text indent-1"><span class="tok-prop">"databases"</span>: [</span></div>
-                                    <div class="code-line"><span class="code-ln">9</span><span class="code-text indent-2"><span class="tok-str">"MySQL"</span>, <span class="tok-str">"PostgreSQL"</span>, <span class="tok-str">"Firebird"</span>, <span class="tok-str">"MongoDB"</span></span></div>
+                                    <div class="code-line"><span class="code-ln">8</span><span class="code-text indent-1"><span class="tok-prop">"dataAndOrm"</span>: [</span></div>
+                                    <div class="code-line"><span class="code-ln">9</span><span class="code-text indent-2"><span class="tok-str">"MySQL"</span>, <span class="tok-str">"PostgreSQL"</span>, <span class="tok-str">"Prisma ORM"</span>, <span class="tok-str">"Sequelize"</span></span></div>
                                     <div class="code-line"><span class="code-ln">10</span><span class="code-text indent-1">],</span></div>
-                                    <div class="code-line"><span class="code-ln">11</span><span class="code-text indent-1"><span class="tok-prop">"ormAndValidation"</span>: [<span class="tok-str">"Sequelize"</span>, <span class="tok-str">"Zod"</span>, <span class="tok-str">"Decimal.js"</span>],</span></div>
-                                    <div class="code-line"><span class="code-ln">12</span><span class="code-text indent-1"><span class="tok-prop">"desktopAndCLI"</span>: [<span class="tok-str">"Python Tkinter"</span>, <span class="tok-str">"Shell/Batch"</span>],</span></div>
-                                    <div class="code-line"><span class="code-ln">13</span><span class="code-text indent-1"><span class="tok-prop">"securityAndTests"</span>: [<span class="tok-str">"Vitest"</span>, <span class="tok-str">"JWT HttpOnly"</span>, <span class="tok-str">"2FA TOTP"</span>]</span></div>
-                                    <div class="code-line"><span class="code-ln">14</span><span class="code-text">}</span></div>
+                                    <div class="code-line"><span class="code-ln">11</span><span class="code-text indent-1"><span class="tok-prop">"cloudAndDocs"</span>: [<span class="tok-str">"Cloudflare R2 / S3"</span>, <span class="tok-str">"Sharp"</span>, <span class="tok-str">"NF-e / CNAB"</span>],</span></div>
+                                    <div class="code-line"><span class="code-ln">12</span><span class="code-text indent-1"><span class="tok-prop">"securityAndQa"</span>: [<span class="tok-str">"RBAC"</span>, <span class="tok-str">"2FA"</span>, <span class="tok-str">"Zod"</span>, <span class="tok-str">"SHA-256"</span>, <span class="tok-str">"Vitest"</span>]</span></div>
+                                    <div class="code-line"><span class="code-ln">13</span><span class="code-text">}</span></div>
                                 </div>
                             </div>
 
@@ -413,15 +446,15 @@
                     <div class="metric-card">
                         <div class="metric-icon"><i class="fas fa-rocket" aria-hidden="true"></i></div>
                         <div>
-                            <span class="metric-value">12+ Projetos</span>
-                            <span class="metric-label">Sistemas em Produção &amp; Open Source</span>
+                            <span class="metric-value">15+ Sistemas</span>
+                            <span class="metric-label">SaaS Corporativos, Próprios &amp; Open Source</span>
                         </div>
                     </div>
                     <div class="metric-card">
-                        <div class="metric-icon"><i class="fas fa-code-branch" aria-hidden="true"></i></div>
+                        <div class="metric-icon"><i class="fas fa-building" aria-hidden="true"></i></div>
                         <div>
-                            <span class="metric-value">Full-Stack</span>
-                            <span class="metric-label">Web SaaS, PWAs, Desktop &amp; APIs</span>
+                            <span class="metric-value">FX Sistemas</span>
+                            <span class="metric-label">Dev Full-Stack • 3 Plataformas SaaS</span>
                         </div>
                     </div>
                     <div class="metric-card">
@@ -434,8 +467,8 @@
                     <div class="metric-card">
                         <div class="metric-icon"><i class="fas fa-shield-alt" aria-hidden="true"></i></div>
                         <div>
-                            <span class="metric-value">Clean Code</span>
-                            <span class="metric-label">Segurança, Performance &amp; Testes</span>
+                            <span class="metric-value">Multi-Tenant</span>
+                            <span class="metric-label">Segurança, Compliance &amp; Clean Code</span>
                         </div>
                     </div>
                 </div>
@@ -512,11 +545,12 @@
                                     Frontend, UI/UX &amp; Aplicações PWA
                                 </div>
                                 <div class="skill-tags">
-                                    <span class="skill-tag"><i class="fas fa-layer-group" aria-hidden="true"></i> Next.js (App Router)</span>
+                                    <span class="skill-tag"><i class="fas fa-layer-group" aria-hidden="true"></i> Next.js 16 (App Router)</span>
                                     <span class="skill-tag"><i class="fab fa-react" aria-hidden="true"></i> React 19</span>
                                     <span class="skill-tag"><i class="fas fa-code" aria-hidden="true"></i> TypeScript Strict</span>
                                     <span class="skill-tag"><i class="fab fa-js-square" aria-hidden="true"></i> JavaScript (ES6+)</span>
                                     <span class="skill-tag"><i class="fab fa-css3-alt" aria-hidden="true"></i> TailwindCSS &amp; CSS3</span>
+                                    <span class="skill-tag"><i class="fas fa-chart-bar" aria-hidden="true"></i> Zustand &amp; Recharts</span>
                                     <span class="skill-tag"><i class="fas fa-mobile-alt" aria-hidden="true"></i> PWA &amp; Web Push API</span>
                                     <span class="skill-tag"><i class="fab fa-html5" aria-hidden="true"></i> HTML5 Semântico &amp; SEO</span>
                                 </div>
@@ -525,15 +559,16 @@
                             <div class="stack-card">
                                 <div class="stack-card-title">
                                     <i class="fas fa-server" aria-hidden="true"></i>
-                                    Backend, Arquitetura, Segurança &amp; Desktop
+                                    Backend, Arquitetura Multi-Tenant, Segurança &amp; Desktop
                                 </div>
                                 <div class="skill-tags">
                                     <span class="skill-tag"><i class="fab fa-node-js" aria-hidden="true"></i> Node.js &amp; Server Actions</span>
-                                    <span class="skill-tag"><i class="fab fa-python" aria-hidden="true"></i> Python (Tkinter GUI / Scripts)</span>
-                                    <span class="skill-tag"><i class="fas fa-shield-alt" aria-hidden="true"></i> JWT HttpOnly &amp; 2FA TOTP</span>
+                                    <span class="skill-tag"><i class="fas fa-sitemap" aria-hidden="true"></i> SaaS Multi-Tenant &amp; Monorepo</span>
+                                    <span class="skill-tag"><i class="fas fa-shield-alt" aria-hidden="true"></i> RBAC, JWT HttpOnly &amp; 2FA</span>
                                     <span class="skill-tag"><i class="fas fa-check-circle" aria-hidden="true"></i> Zod Schema Validation</span>
-                                    <span class="skill-tag"><i class="fab fa-php" aria-hidden="true"></i> PHP</span>
-                                    <span class="skill-tag"><i class="fas fa-terminal" aria-hidden="true"></i> C</span>
+                                    <span class="skill-tag"><i class="fas fa-file-invoice" aria-hidden="true"></i> NF-e / NFS-e &amp; CNAB / OFX</span>
+                                    <span class="skill-tag"><i class="fab fa-python" aria-hidden="true"></i> Python (Tkinter GUI / Scripts)</span>
+                                    <span class="skill-tag"><i class="fab fa-php" aria-hidden="true"></i> PHP &amp; C</span>
                                     <span class="skill-tag"><i class="fas fa-bolt" aria-hidden="true"></i> Shell Script &amp; Batch</span>
                                 </div>
                             </div>
@@ -541,16 +576,16 @@
                             <div class="stack-card">
                                 <div class="stack-card-title">
                                     <i class="fas fa-database" aria-hidden="true"></i>
-                                    Bancos de Dados, ORMs &amp; Qualidade
+                                    Bancos de Dados, ORMs, Cloud Storage &amp; Qualidade
                                 </div>
                                 <div class="skill-tags">
-                                    <span class="skill-tag"><i class="fas fa-database" aria-hidden="true"></i> MySQL</span>
-                                    <span class="skill-tag"><i class="fas fa-database" aria-hidden="true"></i> PostgreSQL</span>
+                                    <span class="skill-tag"><i class="fas fa-database" aria-hidden="true"></i> MySQL &amp; PostgreSQL</span>
                                     <span class="skill-tag"><i class="fas fa-fire" aria-hidden="true"></i> Firebird SQL</span>
-                                    <span class="skill-tag"><i class="fas fa-project-diagram" aria-hidden="true"></i> Sequelize ORM</span>
+                                    <span class="skill-tag"><i class="fas fa-project-diagram" aria-hidden="true"></i> Prisma ORM &amp; Sequelize</span>
+                                    <span class="skill-tag"><i class="fas fa-cloud" aria-hidden="true"></i> Cloudflare R2 &amp; S3</span>
                                     <span class="skill-tag"><i class="fas fa-leaf" aria-hidden="true"></i> MongoDB &amp; SQLite</span>
-                                    <span class="skill-tag"><i class="fas fa-vial" aria-hidden="true"></i> Vitest</span>
-                                    <span class="skill-tag"><i class="fab fa-git-alt" aria-hidden="true"></i> Git, GitHub &amp; Vercel CI/CD</span>
+                                    <span class="skill-tag"><i class="fas fa-vial" aria-hidden="true"></i> Vitest &amp; Testes de Segurança</span>
+                                    <span class="skill-tag"><i class="fab fa-docker" aria-hidden="true"></i> Docker, PM2, Git &amp; CI/CD</span>
                                 </div>
                             </div>
                         </div>
@@ -611,16 +646,249 @@
         </section>
 
         <!-- ================================================================
-             PROJECTS SECTION
+             EXPERIENCE & CORPORATE SYSTEMS SECTION (FX SISTEMAS)
+             ================================================================ -->
+        <section id="experience" class="experience">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">02 // Experiência &amp; Engenharia Corporativa</span>
+                    <h2>Atuação na <span class="text-gradient">FX Sistemas</span></h2>
+                    <p class="section-subtitle">
+                        Trajetória de evolução interna do suporte técnico à engenharia Full-Stack, arquitetando e
+                        desenvolvendo plataformas SaaS multi-tenant corporativas de ponta a ponta.
+                    </p>
+                </div>
+
+                <!-- Career Progression Card -->
+                <div class="career-card reveal">
+                    <div class="career-header">
+                        <div class="career-company">
+                            <div class="career-logo" aria-hidden="true">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div>
+                                <div class="career-company-row">
+                                    <h3>FX Sistemas</h3>
+                                    <span class="career-status-badge">
+                                        <i class="fas fa-circle" aria-hidden="true"></i> Atual
+                                    </span>
+                                </div>
+                                <p class="career-meta">Mirandópolis, SP • Jan 2024 – Atual • Promoção Interna em Jul 2026</p>
+                            </div>
+                        </div>
+
+                        <div class="career-pillars">
+                            <span class="career-chip"><i class="fas fa-layer-group" aria-hidden="true"></i> 3 Plataformas SaaS B2B</span>
+                            <span class="career-chip"><i class="fas fa-database" aria-hidden="true"></i> DB-per-Tenant Isolado</span>
+                            <span class="career-chip"><i class="fas fa-shield-alt" aria-hidden="true"></i> RBAC, 2FA &amp; LGPD</span>
+                        </div>
+                    </div>
+
+                    <div class="career-timeline">
+                        <div class="timeline-item is-current">
+                            <div class="timeline-marker" aria-hidden="true"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-head">
+                                    <h4>Desenvolvedor Full-Stack</h4>
+                                    <span class="timeline-period">Jul 2026 – Atual</span>
+                                </div>
+                                <p>
+                                    Desenvolvimento completo de plataformas SaaS multi-tenant corporativas em
+                                    <strong>Next.js 16, React 19, TypeScript, Prisma ORM e MySQL</strong> — liderando
+                                    modelagem relacional isolada por cliente, APIs, Server Actions, integrações fiscais e
+                                    bancárias, segurança corporativa (RBAC, JWT HttpOnly, 2FA, auditoria) e UX responsiva.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-marker" aria-hidden="true"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-head">
+                                    <h4>Analista de Suporte Técnico</h4>
+                                    <span class="timeline-period">Jan 2024 – Jun 2026</span>
+                                </div>
+                                <p>
+                                    Diagnóstico e resolução de incidentes críticos em sistemas corporativos e bancos SQL,
+                                    investigação de causas raiz e documentação técnica junto ao time de engenharia —
+                                    construindo forte domínio de regras de negócio que impulsionou a promoção interna.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Corporate Systems Subheader + Confidentiality Notice -->
+                <div class="corp-showcase-head reveal">
+                    <div>
+                        <span class="corp-kicker">
+                            <i class="fas fa-code-branch" aria-hidden="true"></i> Sistemas Desenvolvidos na Empresa
+                        </span>
+                        <h3>Plataformas Corporativas Engenheiradas</h3>
+                    </div>
+                    <div class="corp-disclaimer" role="note">
+                        <i class="fas fa-lock" aria-hidden="true"></i>
+                        <span>
+                            <strong>Propriedade intelectual da FX Sistemas.</strong> Desenvolvidos por mim em atuação
+                            profissional — código-fonte, clientes e ambientes são privados; abaixo constam apenas a
+                            arquitetura e competências técnicas aplicadas.
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 3 Corporate SaaS Case Study Cards -->
+                <div class="corp-grid">
+                    <!-- FX Compras -->
+                    <article class="corp-card reveal">
+                        <div class="corp-media">
+                            <div class="project-badges">
+                                <span class="badge-pill badge-corporate">
+                                    <i class="fas fa-building" aria-hidden="true"></i> FX Sistemas • B2B
+                                </span>
+                                <span class="badge-pill badge-private">
+                                    <i class="fas fa-lock" aria-hidden="true"></i> Privado
+                                </span>
+                            </div>
+                            <img src="./images/projeto_fx_compras.svg"
+                                alt="Arquitetura visual do FX Compras — Plataforma SaaS B2B de Compras e Financeiro"
+                                width="800" height="500" loading="lazy" decoding="async">
+                        </div>
+                        <div class="corp-body">
+                            <span class="corp-domain">Suprimentos, Cotações &amp; Financeiro</span>
+                            <h4 class="corp-title">FX Compras</h4>
+                            <p class="corp-desc">
+                                Plataforma SaaS B2B multi-tenant que governa a esteira completa de compras corporativas —
+                                de requisições por centro de custo e equalização de cotações a conferência com NF-e,
+                                contas a pagar e conciliação bancária.
+                            </p>
+                            <ul class="corp-highlights">
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Isolamento físico <strong>Database-per-Tenant</strong> com painel Master</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Mapa comparativo, alçadas de aprovação e leitura XML NF-e / DANFE</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Extratos <strong>OFX</strong>, <strong>CNAB 240</strong>, RBAC e auditoria automática</li>
+                            </ul>
+                            <div class="project-tech">
+                                <span class="tech-tag">Next.js 16</span>
+                                <span class="tech-tag">TypeScript</span>
+                                <span class="tech-tag">Prisma + MySQL</span>
+                                <span class="tech-tag">Multi-Tenant</span>
+                                <span class="tech-tag">S3 / R2</span>
+                                <span class="tech-tag">OFX &amp; CNAB</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-btn project-btn-corporate"
+                                    data-project-modal="fx-compras">
+                                    <i class="fas fa-sitemap" aria-hidden="true"></i> Ver Arquitetura &amp; Detalhes
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- FX Imóveis -->
+                    <article class="corp-card reveal delay-1">
+                        <div class="corp-media">
+                            <div class="project-badges">
+                                <span class="badge-pill badge-corporate">
+                                    <i class="fas fa-building" aria-hidden="true"></i> FX Sistemas • Monorepo
+                                </span>
+                                <span class="badge-pill badge-private">
+                                    <i class="fas fa-lock" aria-hidden="true"></i> Privado
+                                </span>
+                            </div>
+                            <img src="./images/projeto_fx_imoveis.svg"
+                                alt="Arquitetura visual do FX Imóveis — Ecossistema SaaS de Gestão Imobiliária"
+                                width="800" height="500" loading="lazy" decoding="async">
+                        </div>
+                        <div class="corp-body">
+                            <span class="corp-domain">CRM Imobiliário, Vistorias &amp; White-Label</span>
+                            <h4 class="corp-title">FX Imóveis</h4>
+                            <p class="corp-desc">
+                                Ecossistema SaaS modular em monorepo para gestão completa de imobiliárias: CRM Kanban,
+                                carteira de imóveis, contratos, vistorias mobile-first, emissão fiscal eletrônica e
+                                vitrine pública white-label automática.
+                            </p>
+                            <ul class="corp-highlights">
+                                <li><i class="fas fa-check" aria-hidden="true"></i> <strong>Monorepo</strong> com bancos Master/Tenant isolados por subdomínio</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> CRM Kanban Drag &amp; Drop, agenda 360° e vitrine pública tematizável</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Vistorias mobile + <strong>Cloudflare R2</strong> + laudos PDF &amp; <strong>NFS-e XML</strong></li>
+                            </ul>
+                            <div class="project-tech">
+                                <span class="tech-tag">Next.js 16</span>
+                                <span class="tech-tag">Monorepo</span>
+                                <span class="tech-tag">Prisma + MySQL</span>
+                                <span class="tech-tag">Cloudflare R2</span>
+                                <span class="tech-tag">Kanban DnD</span>
+                                <span class="tech-tag">NFS-e / XML</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-btn project-btn-corporate"
+                                    data-project-modal="fx-imoveis">
+                                    <i class="fas fa-sitemap" aria-hidden="true"></i> Ver Arquitetura &amp; Detalhes
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- FX Ouvidoria -->
+                    <article class="corp-card reveal delay-2">
+                        <div class="corp-media">
+                            <div class="project-badges">
+                                <span class="badge-pill badge-corporate">
+                                    <i class="fas fa-building" aria-hidden="true"></i> FX Sistemas • Compliance
+                                </span>
+                                <span class="badge-pill badge-private">
+                                    <i class="fas fa-lock" aria-hidden="true"></i> Privado
+                                </span>
+                            </div>
+                            <img src="./images/projeto_fx_ouvidoria.svg"
+                                alt="Arquitetura visual do FX Ouvidoria — Plataforma de Canal de Ética e Compliance"
+                                width="800" height="500" loading="lazy" decoding="async">
+                        </div>
+                        <div class="corp-body">
+                            <span class="corp-domain">Canal de Ética, LGPD &amp; Segurança</span>
+                            <h4 class="corp-title">FX Ouvidoria</h4>
+                            <p class="corp-desc">
+                                Plataforma corporativa de Canal de Ética e Ouvidoria em 3 camadas alinhada à LGPD e
+                                ISO 37002, com relatos anônimos por texto ou voz, triagem assistida por IA e documentos
+                                probatórios com selo SHA-256.
+                            </p>
+                            <ul class="corp-highlights">
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Sanitização automática de <strong>EXIF/GPS</strong>, PDF, SVG e vídeo MP4</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Relato por voz com IA, diálogo via <strong>PIN/OTP</strong> e login <strong>2FA</strong></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Proxy privado R2, dossiês PDF <strong>SHA-256</strong> e testes de compliance</li>
+                            </ul>
+                            <div class="project-tech">
+                                <span class="tech-tag">Next.js 16</span>
+                                <span class="tech-tag">Prisma + MySQL</span>
+                                <span class="tech-tag">2FA &amp; JWT</span>
+                                <span class="tech-tag">Sharp / EXIF</span>
+                                <span class="tech-tag">SHA-256 PDF</span>
+                                <span class="tech-tag">Triagem IA</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-btn project-btn-corporate"
+                                    data-project-modal="fx-ouvidoria">
+                                    <i class="fas fa-sitemap" aria-hidden="true"></i> Ver Arquitetura &amp; Detalhes
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             PROJECTS SECTION (PERSONAL & OPEN SOURCE)
              ================================================================ -->
         <section id="projects" class="projects">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-eyebrow">02 // Portfólio em Produção</span>
-                    <h2>Projetos em Destaque</h2>
+                    <span class="section-eyebrow">03 // Projetos Autorais &amp; Open Source</span>
+                    <h2>Projetos Pessoais em Destaque</h2>
                     <p class="section-subtitle">
-                        Sistemas reais projetados da arquitetura ao deploy: plataformas SaaS financeiras, auditores
-                        técnicos, ferramentas fiscais, utilitários desktop e estudos de caso arquiteturais.
+                        Produtos autorais e ferramentas open source projetados da arquitetura ao deploy: plataformas
+                        SaaS financeiras, auditores técnicos, ferramentas fiscais, utilitários desktop e estudos de caso.
+                        Os sistemas corporativos desenvolvidos na FX Sistemas estão detalhados em
+                        <a href="#experience" class="inline-link">Experiência Corporativa</a>.
                     </p>
                 </div>
 
@@ -1161,7 +1429,7 @@
             <div class="container">
                 <div class="studio-panel reveal">
                     <div class="section-header">
-                        <span class="section-eyebrow">03 // Serviços &amp; Processo</span>
+                        <span class="section-eyebrow">04 // Serviços &amp; Processo</span>
                         <h2>Presença Digital <span class="text-gradient">Profissional &amp; de Alto Impacto</span></h2>
                         <p class="section-subtitle">
                             Desenvolvimento sob medida de sistemas web, plataformas SaaS e sites otimizados com foco em
@@ -1258,11 +1526,11 @@
         <section id="services" class="services">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-eyebrow">04 // Domínio Técnico</span>
+                    <span class="section-eyebrow">05 // Domínio Técnico</span>
                     <h2>Minhas Especialidades</h2>
                     <p class="section-subtitle">
-                        Atuação ponta a ponta no ciclo de vida de software, da interface interativa à modelagem e
-                        segurança dos dados.
+                        Atuação ponta a ponta no ciclo de vida de software, da interface interativa à modelagem
+                        multi-tenant e segurança corporativa dos dados.
                     </p>
                 </div>
 
@@ -1270,28 +1538,28 @@
                     <div class="service-card reveal">
                         <div class="service-head">
                             <div class="service-icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></div>
-                            <h3>Engenharia Web &amp; SaaS</h3>
+                            <h3>Engenharia Web &amp; SaaS Multi-Tenant</h3>
                         </div>
-                        <p>Desenvolvimento de aplicações web full-stack, plataformas SaaS, PWAs instaláveis e interfaces
-                            modernas de alta performance.</p>
+                        <p>Desenvolvimento de plataformas SaaS B2B/B2C, portais white-label, PWAs instaláveis e
+                            interfaces responsivas de alta performance.</p>
                         <ul class="service-list">
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Next.js (App Router) &amp; React 19</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> TypeScript Strict &amp; TailwindCSS</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> PWA, Service Workers &amp; Web Push</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Next.js 16 (App Router) &amp; React 19</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> TypeScript Strict, TailwindCSS &amp; Monorepo</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> PWA, Service Workers &amp; Mobile-First UX</li>
                         </ul>
                     </div>
 
                     <div class="service-card reveal delay-1">
                         <div class="service-head">
                             <div class="service-icon"><i class="fas fa-server" aria-hidden="true"></i></div>
-                            <h3>Back-end, APIs &amp; Dados</h3>
+                            <h3>Back-end, Dados &amp; Segurança</h3>
                         </div>
-                        <p>Arquitetura em camadas, regras de negócio críticas, precisão financeira, bancos de dados
-                            relacionais e segurança avançada.</p>
+                        <p>Arquitetura Database-per-Tenant, regras financeiras e fiscais críticas, armazenamento em nuvem
+                            e segurança orientada a compliance.</p>
                         <ul class="service-list">
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Node.js, Server Actions &amp; REST APIs</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> MySQL, PostgreSQL, Firebird &amp; Sequelize</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Transações ACID, JWT, 2FA &amp; Zod</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Node.js, Server Actions, Prisma ORM &amp; Sequelize</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> MySQL, PostgreSQL, Firebird &amp; Cloudflare R2 / S3</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> RBAC, 2FA, JWT HttpOnly, Zod, LGPD &amp; Auditoria</li>
                         </ul>
                     </div>
 
@@ -1332,7 +1600,7 @@
         <section id="contact" class="contact">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-eyebrow">05 // Vamos Conversar</span>
+                    <span class="section-eyebrow">06 // Vamos Conversar</span>
                     <h2>Contato</h2>
                     <p class="section-subtitle">
                         Aberto a oportunidades como Desenvolvedor Full-Stack, entrevistas técnicas, projetos sob medida
@@ -1471,7 +1739,7 @@
         <section id="partners" class="partners-section">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-eyebrow">06 // Networking</span>
+                    <span class="section-eyebrow">07 // Networking</span>
                     <h2>Parceiros</h2>
                 </div>
                 <div class="partners-grid reveal">
@@ -1510,6 +1778,7 @@
             <ul class="footer-nav">
                 <li><a href="#home">Início</a></li>
                 <li><a href="#about">Sobre</a></li>
+                <li><a href="#experience">Experiência</a></li>
                 <li><a href="#projects">Projetos</a></li>
                 <li><a href="#services">Especialidades</a></li>
                 <li><a href="#contact">Contato</a></li>
@@ -1526,27 +1795,30 @@
             <button type="button" id="project-modal-close" class="modal-close" aria-label="Fechar detalhes do projeto">
                 <i class="fas fa-times" aria-hidden="true"></i>
             </button>
-            <div class="modal-banner">
-                <img id="modal-project-image" src="./images/projeto_kyunfi.webp" alt="Preview do projeto" loading="lazy"
-                    decoding="async">
-            </div>
-            <div class="modal-body">
-                <span id="modal-project-badge" class="modal-badge"></span>
-                <h3 id="modal-project-title" class="modal-title"></h3>
-                <p id="modal-project-tagline" class="modal-tagline"></p>
-                <p id="modal-project-desc" class="modal-desc"></p>
-
-                <div class="modal-section-heading">
-                    <i class="fas fa-microchip" aria-hidden="true"></i> Destaques de Engenharia &amp; Arquitetura
+            <div class="modal-scroll" id="modal-scroll-area">
+                <div class="modal-banner">
+                    <img id="modal-project-image" src="./images/projeto_kyunfi.webp" alt="Preview do projeto" loading="lazy"
+                        decoding="async">
                 </div>
-                <ul id="modal-project-highlights" class="modal-highlights"></ul>
+                <div class="modal-body">
+                    <span id="modal-project-badge" class="modal-badge"></span>
+                    <h3 id="modal-project-title" class="modal-title"></h3>
+                    <p id="modal-project-tagline" class="modal-tagline"></p>
+                    <div id="modal-project-meta" class="modal-meta is-hidden"></div>
+                    <p id="modal-project-desc" class="modal-desc"></p>
 
-                <div class="modal-section-heading">
-                    <i class="fas fa-layer-group" aria-hidden="true"></i> Stack Tecnológica Utilizada
+                    <div class="modal-section-heading">
+                        <i class="fas fa-microchip" aria-hidden="true"></i> Destaques de Engenharia &amp; Arquitetura
+                    </div>
+                    <ul id="modal-project-highlights" class="modal-highlights"></ul>
+
+                    <div class="modal-section-heading">
+                        <i class="fas fa-layer-group" aria-hidden="true"></i> Stack Tecnológica Utilizada
+                    </div>
+                    <div id="modal-project-tech" class="project-tech"></div>
+
+                    <div id="modal-project-links" class="modal-footer"></div>
                 </div>
-                <div id="modal-project-tech" class="project-tech"></div>
-
-                <div id="modal-project-links" class="modal-footer"></div>
             </div>
         </div>
     </div>

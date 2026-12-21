@@ -18,7 +18,9 @@
 
     --secondary: #8b5cf6;
     --cyan: #38bdf8;
+    --cyan-light: #7dd3fc;
     --cyan-soft: rgba(56, 189, 248, 0.12);
+    --cyan-border: rgba(56, 189, 248, 0.34);
 
     --emerald: #10b981;
     --emerald-light: #34d399;
@@ -32,6 +34,7 @@
 
     /* Gradients */
     --gradient-brand: linear-gradient(135deg, #6366f1 0%, #8b5cf6 52%, #06b6d4 100%);
+    --gradient-corporate: linear-gradient(135deg, #4f46e5 0%, #0284c7 55%, #06b6d4 100%);
     --gradient-emerald: linear-gradient(135deg, #10b981 0%, #0d9488 55%, #06b6d4 100%);
     --gradient-text: linear-gradient(135deg, #ffffff 10%, #c7d2fe 55%, #67e8f9 100%);
 
@@ -83,6 +86,11 @@
     --accent-light: #4f46e5;
     --accent-soft: rgba(79, 70, 229, 0.08);
     --accent-border: rgba(79, 70, 229, 0.28);
+
+    --cyan: #0284c7;
+    --cyan-light: #0369a1;
+    --cyan-soft: rgba(2, 132, 199, 0.09);
+    --cyan-border: rgba(2, 132, 199, 0.28);
 
     --emerald: #059669;
     --emerald-light: #059669;

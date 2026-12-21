@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Arquitetura visual do FX Compras — Plataforma SaaS B2B de Compras, Cotações e Financeiro">
+  <defs>
+    <linearGradient id="bg-compras" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="55%" stop-color="#0e172f"/>
+      <stop offset="100%" stop-color="#091325"/>
+    </linearGradient>
+    <radialGradient id="glow-c1" cx="18%" cy="14%" r="55%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-c2" cx="85%" cy="86%" r="52%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-c" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="emerald-c" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <pattern id="grid-c" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="800" height="500" fill="url(#bg-compras)"/>
+  <rect width="800" height="500" fill="url(#grid-c)"/>
+  <rect width="800" height="500" fill="url(#glow-c1)"/>
+  <rect width="800" height="500" fill="url(#glow-c2)"/>
+
+  <!-- Main App Window Frame -->
+  <rect x="44" y="62" width="712" height="392" rx="18" fill="#101627" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1.2"/>
+  <rect x="44" y="62" width="712" height="42" rx="18" fill="#151d33"/>
+  <rect x="44" y="88" width="712" height="16" fill="#151d33"/>
+  <line x1="44" y1="104" x2="756" y2="104" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+
+  <!-- Window Traffic Lights & Title -->
+  <circle cx="68" cy="83" r="5" fill="#f43f5e" opacity="0.85"/>
+  <circle cx="86" cy="83" r="5" fill="#f59e0b" opacity="0.85"/>
+  <circle cx="104" cy="83" r="5" fill="#10b981" opacity="0.85"/>
+  <rect x="130" y="74" width="186" height="18" rx="9" fill="#0b1020" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="144" y="87" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">tenant.fx-compras // B2B</text>
+
+  <!-- Isolation Pill -->
+  <rect x="576" y="72" width="162" height="22" rx="11" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.4"/>
+  <circle cx="590" cy="83" r="3.5" fill="#34d399"/>
+  <text x="600" y="87" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700">DB-per-Tenant Isolado</text>
+
+  <!-- Sidebar Navigation Wireframe -->
+  <rect x="60" y="120" width="128" height="316" rx="12" fill="#0c1120" stroke="#ffffff" stroke-opacity="0.06"/>
+  <text x="76" y="144" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.08em">ESTEIRA</text>
+  <rect x="72" y="156" width="104" height="28" rx="7" fill="#6366f1" fill-opacity="0.22" stroke="#818cf8" stroke-opacity="0.45"/>
+  <text x="84" y="174" fill="#e0e7ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700">Cotações</text>
+  <text x="84" y="206" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="500">Requisições</text>
+  <text x="84" y="234" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="500">Alçadas</text>
+  <text x="84" y="262" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="500">Pedidos &amp; NF-e</text>
+  <text x="84" y="290" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="500">Contas a Pagar</text>
+  <text x="84" y="318" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="500">OFX / CNAB 240</text>
+  <text x="84" y="346" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="500">Auditoria RBAC</text>
+
+  <!-- Pipeline Stepper (Top Main Area) -->
+  <rect x="204" y="120" width="536" height="62" rx="12" fill="#0c1120" stroke="#ffffff" stroke-opacity="0.07"/>
+  <line x1="252" y1="146" x2="688" y2="146" stroke="#334155" stroke-width="2"/>
+  <line x1="252" y1="146" x2="544" y2="146" stroke="url(#accent-c)" stroke-width="2.5"/>
+  <!-- 5 Pipeline Nodes -->
+  <circle cx="252" cy="146" r="7" fill="#6366f1"/>
+  <text x="252" y="169" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="600">Requisição</text>
+  <circle cx="362" cy="146" r="7" fill="#6366f1"/>
+  <text x="362" y="169" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="600">Cotação</text>
+  <circle cx="472" cy="146" r="7" fill="#38bdf8"/>
+  <text x="472" y="169" text-anchor="middle" fill="#e0f2fe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="700">Alçada</text>
+  <circle cx="582" cy="146" r="7" fill="#10b981"/>
+  <text x="582" y="169" text-anchor="middle" fill="#6ee7b7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="600">NF-e / Conf.</text>
+  <circle cx="688" cy="146" r="7" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+  <text x="688" y="169" text-anchor="middle" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="600">CNAB / Conc.</text>
+
+  <!-- Comparative Quotation Matrix Card -->
+  <rect x="204" y="196" width="346" height="240" rx="12" fill="#0c1120" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="222" y="220" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">Mapa Comparativo &amp; Equalização</text>
+  <rect x="446" y="206" width="88" height="20" rx="10" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.35"/>
+  <text x="490" y="219" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700">Auto-Match</text>
+
+  <!-- Table Header -->
+  <rect x="218" y="236" width="318" height="24" rx="6" fill="#162038"/>
+  <text x="228" y="252" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="700">ITEM / INSUMO</text>
+  <text x="358" y="252" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="700">PROPOSTA A</text>
+  <text x="448" y="252" fill="#34d399" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="700">MELHOR</text>
+
+  <!-- Row 1 -->
+  <rect x="218" y="268" width="318" height="36" rx="7" fill="#11192e"/>
+  <rect x="228" y="280" width="96" height="10" rx="5" fill="#475569"/>
+  <rect x="358" y="281" width="54" height="8" rx="4" fill="#334155"/>
+  <rect x="444" y="276" width="80" height="20" rx="6" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-opacity="0.4"/>
+  <text x="484" y="290" text-anchor="middle" fill="#34d399" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700">Vencedor ★</text>
+
+  <!-- Row 2 -->
+  <rect x="218" y="312" width="318" height="36" rx="7" fill="#11192e"/>
+  <rect x="228" y="324" width="112" height="10" rx="5" fill="#475569"/>
+  <rect x="358" y="325" width="48" height="8" rx="4" fill="#334155"/>
+  <rect x="444" y="320" width="80" height="20" rx="6" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-opacity="0.4"/>
+  <text x="484" y="334" text-anchor="middle" fill="#34d399" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700">Vencedor ★</text>
+
+  <!-- Row 3 -->
+  <rect x="218" y="356" width="318" height="36" rx="7" fill="#11192e"/>
+  <rect x="228" y="368" width="84" height="10" rx="5" fill="#475569"/>
+  <rect x="358" y="369" width="58" height="8" rx="4" fill="#334155"/>
+  <rect x="444" y="364" width="80" height="20" rx="6" fill="#6366f1" fill-opacity="0.2" stroke="#818cf8" stroke-opacity="0.4"/>
+  <text x="484" y="378" text-anchor="middle" fill="#a5b4fc" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700">Rateio CC</text>
+
+  <!-- Mini Footer Bar inside table card -->
+  <text x="222" y="420" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="9.5">XML NF-e • ExcelJS • PDF • S3 Signed URL</text>
+
+  <!-- Right Column: Financial & Governance Cards -->
+  <rect x="564" y="196" width="176" height="114" rx="12" fill="#0c1120" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="580" y="219" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700">CONCILIAÇÃO BANCÁRIA</text>
+  <rect x="580" y="232" width="144" height="6" rx="3" fill="#1e293b"/>
+  <rect x="580" y="232" width="114" height="6" rx="3" fill="url(#emerald-c)"/>
+  <text x="580" y="259" fill="#f8fafc" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700">OFX + CNAB 240</text>
+  <text x="580" y="278" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">Bloqueio de período</text>
+  <text x="580" y="294" fill="#34d399" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700">✓ Transações Auditadas</text>
+
+  <rect x="564" y="322" width="176" height="114" rx="12" fill="#0c1120" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="580" y="345" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700">ALÇADAS &amp; SEGURANÇA</text>
+  <!-- Bar chart mini -->
+  <rect x="582" y="388" width="16" height="32" rx="4" fill="#6366f1" opacity="0.5"/>
+  <rect x="606" y="372" width="16" height="48" rx="4" fill="#6366f1" opacity="0.75"/>
+  <rect x="630" y="362" width="16" height="58" rx="4" fill="#38bdf8" opacity="0.85"/>
+  <rect x="654" y="378" width="16" height="42" rx="4" fill="#818cf8" opacity="0.65"/>
+  <rect x="678" y="356" width="16" height="64" rx="4" fill="#10b981" opacity="0.9"/>
+  <rect x="702" y="368" width="16" height="52" rx="4" fill="#38bdf8" opacity="0.75"/>
+</svg>

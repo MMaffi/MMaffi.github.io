@@ -130,6 +130,9 @@ textarea:focus-visible {
 .hero-metrics > *,
 .about-grid > *,
 .about-pillars > *,
+.career-header > *,
+.corp-grid > *,
+.modal-meta > *,
 .projects-grid > *,
 .services-grid > *,
 .benefits-grid > *,
@@ -137,6 +140,20 @@ textarea:focus-visible {
 .process-steps > *,
 .contact-grid > * {
     min-width: 0;
+}
+
+.inline-link {
+    color: var(--accent-light);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-border);
+    text-underline-offset: 3px;
+    transition: color var(--duration-fast) ease, text-decoration-color var(--duration-fast) ease;
+}
+
+.inline-link:hover {
+    color: var(--cyan);
+    text-decoration-color: var(--cyan);
 }
 
 /* Section Rhythm & Headings */
@@ -253,6 +270,19 @@ section {
     opacity: 0.65;
     cursor: not-allowed;
     transform: none;
+}
+
+@media (max-width: 520px) {
+    .btn {
+        white-space: normal;
+        text-align: center;
+        line-height: 1.3;
+        padding: 13px 20px;
+    }
+
+    .btn-sm {
+        padding: 10px 16px;
+    }
 }
 
 /* Lightweight GPU-Composited Reveal System */

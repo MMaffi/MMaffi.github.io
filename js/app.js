@@ -2,7 +2,8 @@
    MMaffi Portfolio — Unified High-Performance Application Controller
    - Single passive rAF scroll handler (cached metrics, pure GPU transforms)
    - IntersectionObserver nav spy & reveal animations (zero layout thrashing)
-   - Theme persistence, mobile drawer, IDE code tabs, project filter & modal,
+   - Theme persistence, accessible mobile drawer, IDE code tabs, project filter
+     & keyboard-accessible case study modal (Personal + Corporate FX Sistemas),
      contact helpers, async form & Easter Egg
    ========================================================================== */
 
@@ -10,6 +11,21 @@
     'use strict';
 
     const RING_CIRCUMFERENCE = 2 * Math.PI * 22; // r=22 => 138.23
+    const MOBILE_DRAWER_BREAKPOINT = 1040;
+
+    // Shared body scroll-lock counter to prevent conflicts between drawer & modal
+    let scrollLockCount = 0;
+    function setBodyScrollLock(locked) {
+        if (locked) {
+            scrollLockCount++;
+            document.body.style.overflow = 'hidden';
+        } else {
+            scrollLockCount = Math.max(0, scrollLockCount - 1);
+            if (scrollLockCount === 0) {
+                document.body.style.overflow = '';
+            }
+        }
+    }
 
     document.addEventListener('DOMContentLoaded', () => {
         initTheme();
@@ -25,7 +41,7 @@
     });
 
     /* ----------------------------------------------------------------------
-       Toast Helper
+       Toast & Clipboard Helpers
        ---------------------------------------------------------------------- */
     let toastTimer = null;
     function showToast(message) {
@@ -55,6 +71,30 @@
         textarea.select();
         document.execCommand('copy');
         document.body.removeChild(textarea);
+    }
+
+    /* ----------------------------------------------------------------------
+       Keyboard Arrow Navigation for WAI-ARIA Tablists
+       ---------------------------------------------------------------------- */
+    function bindTablistKeyboard(buttons) {
+        const list = Array.from(buttons);
+        if (list.length < 2) return;
+
+        list.forEach((btn, idx) => {
+            btn.addEventListener('keydown', (e) => {
+                let nextIdx = -1;
+                if (e.key === 'ArrowRight') nextIdx = (idx + 1) % list.length;
+                else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + list.length) % list.length;
+                else if (e.key === 'Home') nextIdx = 0;
+                else if (e.key === 'End') nextIdx = list.length - 1;
+
+                if (nextIdx !== -1) {
+                    e.preventDefault();
+                    list[nextIdx].focus();
+                    list[nextIdx].click();
+                }
+            });
+        });
     }
 
     /* ----------------------------------------------------------------------
@@ -194,8 +234,15 @@
             linkMap.set(id, link);
         });
 
+        // Map secondary sections to their closest primary nav item
+        const sectionAlias = {
+            services: 'cta',
+            partners: 'contact'
+        };
+
         let activeId = 'home';
-        const setActive = (id) => {
+        const setActive = (rawId) => {
+            const id = linkMap.has(rawId) ? rawId : sectionAlias[rawId];
             if (!id || id === activeId || !linkMap.has(id)) return;
             activeId = id;
             navLinks.forEach((link) => link.classList.remove('active'));
@@ -242,8 +289,8 @@
                 });
             },
             {
-                threshold: 0.08,
-                rootMargin: '0px 0px -36px 0px'
+                threshold: 0.06,
+                rootMargin: '0px 0px -28px 0px'
             }
         );
 
@@ -251,15 +298,20 @@
     }
 
     /* ----------------------------------------------------------------------
-       5. Accessible Mobile Drawer Menu
+       5. Accessible Mobile Drawer Menu (with resize guard & dedicated close)
        ---------------------------------------------------------------------- */
     function initMobileMenu() {
         const btn = document.getElementById('mobile-menu-btn');
+        const closeBtn = document.getElementById('mobile-menu-close');
         const menu = document.getElementById('nav-menu');
         const backdrop = document.getElementById('mobile-backdrop');
         if (!btn || !menu) return;
 
+        let isOpen = false;
+
         const setOpen = (open) => {
+            if (open === isOpen) return;
+            isOpen = open;
             menu.classList.toggle('is-open', open);
             if (backdrop) backdrop.classList.toggle('is-open', open);
             btn.setAttribute('aria-expanded', String(open));
@@ -267,12 +319,21 @@
             btn.innerHTML = open
                 ? '<i class="fas fa-times" aria-hidden="true"></i>'
                 : '<i class="fas fa-bars" aria-hidden="true"></i>';
-            document.body.style.overflow = open ? 'hidden' : '';
+            setBodyScrollLock(open);
+
+            if (open && closeBtn) {
+                closeBtn.focus();
+            }
         };
 
-        btn.addEventListener('click', () => {
-            setOpen(!menu.classList.contains('is-open'));
-        });
+        btn.addEventListener('click', () => setOpen(!isOpen));
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => {
+                setOpen(false);
+                btn.focus();
+            });
+        }
 
         if (backdrop) {
             backdrop.addEventListener('click', () => setOpen(false));
@@ -283,19 +344,32 @@
         });
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+            if (e.key === 'Escape' && isOpen) {
                 setOpen(false);
+                btn.focus();
             }
         });
+
+        window.addEventListener(
+            'resize',
+            () => {
+                if (isOpen && window.innerWidth > MOBILE_DRAWER_BREAKPOINT) {
+                    setOpen(false);
+                }
+            },
+            { passive: true }
+        );
     }
 
     /* ----------------------------------------------------------------------
-       6. Hero Interactive Code Showcase (Tabs + Copy Snippet)
+       6. Hero Interactive Code Showcase (Tabs + Keyboard Nav + Copy Snippet)
        ---------------------------------------------------------------------- */
     function initCodeShowcase() {
         const tabs = document.querySelectorAll('.code-tab');
         const panels = document.querySelectorAll('.code-panel');
         const copyBtn = document.getElementById('copy-code-btn');
+
+        bindTablistKeyboard(tabs);
 
         tabs.forEach((tab) => {
             tab.addEventListener('click', () => {
@@ -308,6 +382,10 @@
 
                 tab.classList.add('active');
                 tab.setAttribute('aria-selected', 'true');
+                if (typeof tab.scrollIntoView === 'function') {
+                    tab.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+                }
+
                 const activePanel = document.getElementById(`code-panel-${target}`);
                 if (activePanel) activePanel.classList.add('active');
             });
@@ -354,6 +432,8 @@
         const countLabel = document.getElementById('projects-count-label');
 
         if (!cards.length) return;
+
+        bindTablistKeyboard(tabButtons);
 
         // Precompute searchable lowercase text once for O(1) filter checks
         const cardIndex = cards.map((card) => ({
@@ -453,23 +533,27 @@
     }
 
     /* ----------------------------------------------------------------------
-       8. Technical Case Study Modal
+       8. Technical Case Study Modal (Supports Personal, Offline & Corporate)
        ---------------------------------------------------------------------- */
     function initProjectModal() {
         const overlay = document.getElementById('project-modal');
+        const dialog = overlay ? overlay.querySelector('.modal-dialog') : null;
+        const scrollBody = document.getElementById('modal-scroll-area');
         const closeBtn = document.getElementById('project-modal-close');
         const imgEl = document.getElementById('modal-project-image');
         const badgeEl = document.getElementById('modal-project-badge');
         const titleEl = document.getElementById('modal-project-title');
         const taglineEl = document.getElementById('modal-project-tagline');
+        const metaEl = document.getElementById('modal-project-meta');
         const descEl = document.getElementById('modal-project-desc');
         const highlightsEl = document.getElementById('modal-project-highlights');
         const techEl = document.getElementById('modal-project-tech');
         const linksEl = document.getElementById('modal-project-links');
 
-        if (!overlay) return;
+        if (!overlay || !dialog) return;
 
         let lastFocusedTrigger = null;
+        let isModalOpen = false;
 
         const openModal = (key, triggerEl) => {
             const data = window.PORTFOLIO_PROJECTS && window.PORTFOLIO_PROJECTS[key];
@@ -479,13 +563,41 @@
             imgEl.src = data.image;
             imgEl.alt = data.title;
 
-            badgeEl.className = data.isOffline ? 'modal-badge is-offline' : 'modal-badge';
-            badgeEl.innerHTML = data.isOffline
-                ? `<i class="fas fa-archive" aria-hidden="true"></i> ${data.badge}`
-                : `<i class="fas fa-layer-group" aria-hidden="true"></i> ${data.badge}`;
+            if (data.isCorporate) {
+                badgeEl.className = 'modal-badge is-corporate';
+                badgeEl.innerHTML = `<i class="fas fa-building" aria-hidden="true"></i> ${data.badge}`;
+            } else if (data.isOffline) {
+                badgeEl.className = 'modal-badge is-offline';
+                badgeEl.innerHTML = `<i class="fas fa-archive" aria-hidden="true"></i> ${data.badge}`;
+            } else {
+                badgeEl.className = 'modal-badge';
+                badgeEl.innerHTML = `<i class="fas fa-layer-group" aria-hidden="true"></i> ${data.badge}`;
+            }
 
             titleEl.textContent = data.title;
             taglineEl.textContent = data.tagline;
+
+            if (metaEl) {
+                if (Array.isArray(data.meta) && data.meta.length > 0) {
+                    metaEl.innerHTML = data.meta
+                        .map(
+                            (m) => `
+                            <div class="modal-meta-item">
+                                <i class="fas ${m.icon}" aria-hidden="true"></i>
+                                <div>
+                                    <span class="modal-meta-label">${m.label}</span>
+                                    <strong class="modal-meta-value">${m.value}</strong>
+                                </div>
+                            </div>`
+                        )
+                        .join('');
+                    metaEl.classList.remove('is-hidden');
+                } else {
+                    metaEl.innerHTML = '';
+                    metaEl.classList.add('is-hidden');
+                }
+            }
+
             descEl.textContent = data.description;
 
             highlightsEl.innerHTML = data.highlights
@@ -497,7 +609,14 @@
                 .join('');
 
             let footerHtml = '';
-            if (data.isOffline) {
+            if (data.isCorporate) {
+                footerHtml = `
+                    <div class="modal-status-notice is-corporate">
+                        <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                        <span>${data.corporateNotice}</span>
+                    </div>
+                `;
+            } else if (data.isOffline) {
                 footerHtml = `
                     <div class="modal-status-notice">
                         <i class="fas fa-info-circle" aria-hidden="true"></i>
@@ -524,17 +643,24 @@
             }
             linksEl.innerHTML = footerHtml;
 
+            if (scrollBody) scrollBody.scrollTop = 0;
+
+            if (!isModalOpen) {
+                isModalOpen = true;
+                setBodyScrollLock(true);
+            }
+
             overlay.classList.add('is-open');
             overlay.setAttribute('aria-hidden', 'false');
-            document.body.style.overflow = 'hidden';
             if (closeBtn) closeBtn.focus();
         };
 
         const closeModal = () => {
-            if (!overlay.classList.contains('is-open')) return;
+            if (!isModalOpen) return;
+            isModalOpen = false;
             overlay.classList.remove('is-open');
             overlay.setAttribute('aria-hidden', 'true');
-            document.body.style.overflow = '';
+            setBodyScrollLock(false);
             if (lastFocusedTrigger) {
                 lastFocusedTrigger.focus();
                 lastFocusedTrigger = null;
@@ -554,8 +680,29 @@
         });
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
+            if (!isModalOpen) return;
+
+            if (e.key === 'Escape') {
                 closeModal();
+                return;
+            }
+
+            // Accessible focus trap inside dialog
+            if (e.key === 'Tab') {
+                const focusables = dialog.querySelectorAll(
+                    'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                );
+                if (!focusables.length) return;
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
             }
         });
     }
